@@ -30,7 +30,7 @@ nav a{padding:6px 8px;font-size:14px;color:var(--muted)}nav a:hover{color:var(--
 .hero{position:relative}
 .hero{position:relative}
 .scene{position:relative;height:420vh}
-.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pin{position:sticky;top:61px;height:calc(100vh - 61px);height:calc(100svh - 61px);overflow:hidden;display:flex;align-items:center;justify-content:center}
 .glow{position:absolute;left:50%;top:52%;width:min(1200px,140vw);height:min(1200px,140vw);transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) calc(8% + var(--o,0)*24%),transparent),transparent 70%);pointer-events:none}
 .intro{position:absolute;left:0;right:0;top:clamp(20px,5vh,56px);text-align:center;padding:0 20px;z-index:3;will-change:transform,opacity}
 .intro .lead{margin:0 auto}.intro .stores,.intro .chips{justify-content:center}
@@ -227,14 +227,15 @@ const clamp=x=>x<0?0:x>1?1:x,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,seg=(p,
 let tick=0;
 function frame(){
  tick=0;
- const sc=$("#scene"),duo=$("#duo"),rig=$("#rig"),fl=$("#flap"),vh=innerHeight,mob=innerWidth<760;
- let p=REDUCED?.62:clamp(-sc.getBoundingClientRect().top/(sc.offsetHeight-vh));
+ const sc=$("#scene"),duo=$("#duo"),rig=$("#rig"),fl=$("#flap"),pin=$(".pin"),vh=pin.clientHeight,mob=innerWidth<760;
+ let p=REDUCED?.62:clamp(-(sc.getBoundingClientRect().top-61)/(sc.offsetHeight-vh-61));
  const hw=rig.offsetWidth/2;
  const rise=ease(seg(p,0,.16)),a=ease(seg(p,.14,.5)),spin=ease(seg(p,.3,.95));
  const sC=mob?1.85:1.05;
  // zoom de cada tela no celular (aberto não cabe grande): foca na esquerda e depois na direita
  const fz=mob?ease(seg(p,.55,.63))*(1-ease(seg(p,.93,1))):0,pan=ease(seg(p,.74,.83));
- const s=lerp(sC*lerp(.8,1,rise),1,a)*(1+fz*.88)*(1+(mob?0:.05)*ease(seg(p,.5,1)));
+ const maxS=vh*.8/(hw*1.41*1.12),sb=Math.min(lerp(sC*lerp(.8,1,rise),1,a),Math.max(1,maxS));
+ const s=sb*(1+fz*.88)*(1+(mob?0:.05)*ease(seg(p,.5,1)));
  const tx=(1-a)*hw/2*s+fz*lerp(hw/2,-hw/2,pan)*s;
  const ty=lerp(vh*(mob?.44:.38),0,rise);
  const ry=-24*(1-a)*(1-.5*rise)+9*Math.sin(Math.PI*a)*(1-seg(p,.4,.5));
@@ -253,7 +254,7 @@ function frame(){
  const it=$("#intro"),ti=1-seg(p,.05,.17);
  it.style.opacity=ti.toFixed(3);it.style.transform=`translateY(${(-seg(p,0,.2)*90).toFixed(1)}px)`;it.style.pointerEvents=ti<.2?"none":"";
  const t=T[L],k=p<.3?"duoC":"duoO",cap=$("#cap");
- cap.style.opacity=p<.04?0:1;
+ cap.style.opacity=p<.2?0:1;
  if(k!==capKey){capKey=k;cap.textContent=t[k]}
 }
 function req(){if(!tick)tick=requestAnimationFrame(frame)}
