@@ -30,23 +30,27 @@ nav a{padding:6px 8px;font-size:14px;color:var(--muted)}nav a:hover{color:var(--
 .hero{position:relative}
 .hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding-top:56px;padding-bottom:56px}
 .tag{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font-size:13px;color:var(--gold);font-weight:600}
-h1{font-size:clamp(40px,6vw,70px);line-height:1.02;letter-spacing:-.035em;margin:16px 0;font-weight:800}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.045em;margin:16px 0;font-weight:500}
 h1 em{font-style:normal;color:var(--gold);display:block}
 .lead{color:var(--muted);font-size:19px;max-width:32em}
 .stores{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 16px}
 .store{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:8px 20px;background:var(--fg);color:var(--bg);line-height:1.25}
 .store small{font-size:11px;opacity:.75}.store b{font-size:18px}
 .chips{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted)}
-.wheel{justify-self:center;width:100%;max-width:440px;text-align:center}
-#dial{width:100%;display:block;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 0 60px #f0b84c38)}
-#dial .ev{transform-origin:200px 200px;transition:transform .25s,filter .25s;animation:pop .7s cubic-bezier(.2,.8,.2,1) both}
-#dial .ev.on{transform:scale(1.05);filter:brightness(1.12)}
-@keyframes pop{from{transform:scale(.2);opacity:0}}
-#now{margin:12px 0 8px;font-weight:700;min-height:3.1em;font-variant-numeric:tabular-nums}
-#now small{display:block;color:var(--muted);font-weight:400}
-#focus{font:700 17px inherit;background:var(--gold);color:var(--on);border:0;border-radius:99px;padding:12px 24px;cursor:pointer}
+.stage{--w:290px;justify-self:center;width:calc(var(--w)*1.3);max-width:100%;text-align:center}
+.mock{position:relative;height:calc(var(--w)*2.16)}
+.phone{position:absolute;left:0;top:0;width:var(--w);height:100%;background:#fbfaf8;border:10px solid #1d1d1f;border-radius:48px;box-shadow:0 30px 60px #0005}
+.phone:before{content:"";position:absolute;top:10px;left:50%;width:34%;height:24px;margin-left:-17%;border-radius:20px;background:#1d1d1f}
+#roda{position:absolute;left:10px;bottom:calc(var(--w)*.05);height:calc(var(--w)*2.05);width:auto;filter:drop-shadow(0 18px 24px #0004);cursor:pointer;transform-origin:left 50%;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+#roda.out{transform:rotate(-70deg);opacity:0}
+.arrows{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:16px;font-weight:600}
+.arrows button{width:32px;height:32px;border-radius:50%;border:1px solid var(--fg);background:none;color:var(--fg);cursor:pointer;font-size:16px}
+#ph{font-size:56px;font-weight:300;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+#pp{color:var(--muted);font-size:15px}
+#ph:empty,#pp:empty{display:none}
+#focus{margin-top:12px;font:700 17px inherit;background:var(--gold);color:var(--on);border:0;border-radius:99px;padding:12px 24px;cursor:pointer}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){#dial .ev{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){#roda{transition:none}.reveal{opacity:1;transform:none;transition:none}}
 section{padding:48px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;line-height:1.1;margin-bottom:24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
@@ -65,6 +69,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{text-decoration:unde
  nav{display:none}
  .hero .w{grid-template-columns:1fr;padding-top:32px;padding-bottom:32px}
  .shots img{width:220px}
+ .stage{--w:min(260px,68vw)}
 }
 </style>
 </head>
@@ -86,9 +91,10 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{text-decoration:unde
   <div class="stores"></div>
   <div class="chips" data-t="chips"></div>
  </div>
- <div class="wheel">
-  <svg id="dial" viewBox="0 0 400 400" role="img" aria-label="Roda de 24 horas"></svg>
-  <p id="now" aria-live="polite"></p>
+ <div class="stage">
+  <div class="mock"><div class="phone"></div><img id="roda" alt=""></div>
+  <div class="arrows"><button id="prev" aria-label="‹">‹</button><span id="pn"></span><button id="next" aria-label="›">›</button></div>
+  <div aria-live="polite"><div id="ph"></div><p id="pp"></p></div>
   <button id="focus"></button>
  </div>
 </div></div>
@@ -110,7 +116,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{text-decoration:unde
 
 <script>
 const T={
-pt:{ev:["Acordar","Trabalho","Almoço","Projeto","Academia","Dormir"],free:"Tempo livre",until:"até",drag:"Arraste a roda e viaje pelo seu dia",go:"⚡ Hiperfocar 5 min",stop:"Parar",coach:["Sócrates perguntaria: essa aba é mesmo necessária?","Só 5 minutos. Até a preguiça aguenta.","Sêneca avisou: o tempo não volta.","O celular sobrevive sem você. Prometo.","Começou. O pior já passou."],done:"Feito! Imagine isso com o seu dia inteiro.",html:"pt-BR",title:"Hiperfoco · Seu dia numa roda de 24 horas",nav1:"Como funciona",nav2:"Recursos",nav3:"Privacidade",get:"Baixar",tag:"Sua intensidade. Uma direção.",h1a:"Seu dia numa",h1b:"roda de 24 horas.",lead:"Sua cabeça tem mil abas abertas? Veja o dia inteiro num relance, aperte Hiperfocar e deixe um treinador te tirar da procrastinação.",chips:"• Grátis para começar • iPhone, iPad e Android • Sem servidor próprio",dl:"Baixar na",av:"Disponível no",shotsT:"Veja por dentro",howT:"Como funciona",
+pt:{scr:[["","Roda de compromissos"],["","Roda de projetos"]],go:"⚡ Hiperfocar 5 min",stop:"Parar",coach:["Sócrates perguntaria: essa aba é mesmo necessária?","Só 5 minutos. Até a preguiça aguenta.","Sêneca avisou: o tempo não volta.","O celular sobrevive sem você. Prometo.","Começou. O pior já passou."],done:"Feito! Imagine isso com o seu dia inteiro.",html:"pt-BR",title:"Hiperfoco · Seu dia numa roda de 24 horas",nav1:"Como funciona",nav2:"Recursos",nav3:"Privacidade",get:"Baixar",tag:"Sua intensidade. Uma direção.",h1a:"Seu dia numa",h1b:"roda de 24 horas.",lead:"Sua cabeça tem mil abas abertas? Veja o dia inteiro num relance, aperte Hiperfocar e deixe um treinador te tirar da procrastinação.",chips:"• Grátis para começar • iPhone, iPad e Android • Sem servidor próprio",dl:"Baixar na",av:"Disponível no",shotsT:"Veja por dentro",howT:"Como funciona",
 how:[["Veja o dia","Compromissos do Calendário na roda: o que passou, o que vem agora e quanto tempo livre sobra."],["Toque em Hiperfocar","Contagem regressiva grande. Comece com 5 minutos: o difícil é começar."],["Seja cobrado","Escolha o treinador: Filósofo Ácido, Comediante, Técnico Esportivo, Com carinho ou Direto."]],
 featT:"Tudo gira no mesmo lugar",
 feat:[["Roda do dia","Arraste o + até a hora certa para criar. Tempo, nascer e pôr do sol e da lua na própria roda."],["Modo Hiperfoco","Ao vivo na tela bloqueada e na Ilha Dinâmica do iPhone. +15 min quando a ideia está fluindo."],["Checklist e projetos","Prazos com contagem e cor de urgência. Cada projeto é uma fatia, cada tarefa um passo."],["Semana em grade","Reorganize arrastando, como no Calendário."],["Rotina e remédios","Acordar, almoço, academia, dormir e doses no fundo da roda, com alarme."],["Widgets e Siri","Roda na tela inicial, Atividade ao Vivo e Atalhos."]],
@@ -118,7 +124,7 @@ privT:"Seus dados são seus",priv:"O Hiperfoco não tem servidor próprio e não
 faqT:"Perguntas frequentes",
 faq:[["É grátis?","Nos primeiros 7 dias todo o Hiperfoco Pro fica aberto. Depois, a roda HOJE, o checklist, 1 projeto e a rotina continuam grátis para sempre."],["O que o Pro libera?","Semana e mês, projetos sem limite, tarefas que se repetem, timer ao vivo na tela bloqueada, Modo Hiperfoco com treinadores, ranking e ferramentas de foco."],["É só para quem tem TDAH?","Não. Serve para qualquer pessoa com o dia cheio. Foi pensado para quem pensa em imagens e se distrai fácil. Não é tratamento médico."],["Usa o meu calendário?","Sim. Os compromissos aparecem na roda e sincronizam nos dois sentidos."]],
 endT:"Comece com 5 minutos.",end:"O Hiperfoco faz o começo ficar pequeno.",terms:"Termos de uso",privL:"Política de privacidade",support:"Suporte:"},
-en:{ev:["Wake up","Work","Lunch","Project","Gym","Sleep"],free:"Free time",until:"until",drag:"Drag the dial and travel through your day",go:"⚡ Hyperfocus 5 min",stop:"Stop",coach:["Socrates would ask: do you really need that tab?","Just 5 minutes. Even laziness can take it.","Seneca warned you: time does not come back.","Your phone will survive without you. Promise.","You started. The worst is over."],done:"Done! Now picture this with your whole day.",html:"en",title:"Hiperfoco · Your day on a 24-hour dial",nav1:"How it works",nav2:"Features",nav3:"Privacy",get:"Download",tag:"Your intensity. One direction.",h1a:"Your day on a",h1b:"24-hour dial.",lead:"Too many tabs open in your head? See your whole day at a glance, tap Hyperfocus and let a coach pull you out of procrastination.",chips:"• Free to start • iPhone, iPad and Android • No server of its own",dl:"Download on the",av:"Get it on",shotsT:"Look inside",howT:"How it works",
+en:{scr:[["","Appointment dial"],["","Project dial"]],go:"⚡ Hyperfocus 5 min",stop:"Stop",coach:["Socrates would ask: do you really need that tab?","Just 5 minutes. Even laziness can take it.","Seneca warned you: time does not come back.","Your phone will survive without you. Promise.","You started. The worst is over."],done:"Done! Now picture this with your whole day.",html:"en",title:"Hiperfoco · Your day on a 24-hour dial",nav1:"How it works",nav2:"Features",nav3:"Privacy",get:"Download",tag:"Your intensity. One direction.",h1a:"Your day on a",h1b:"24-hour dial.",lead:"Too many tabs open in your head? See your whole day at a glance, tap Hyperfocus and let a coach pull you out of procrastination.",chips:"• Free to start • iPhone, iPad and Android • No server of its own",dl:"Download on the",av:"Get it on",shotsT:"Look inside",howT:"How it works",
 how:[["See your day","Calendar events on the dial: what has passed, what comes next and how much free time is left."],["Tap Hyperfocus","A big countdown. Start with 5 minutes: starting is the hard part."],["Get held to it","Pick your coach: Acid Philosopher, Comedian, Sports Coach, Gentle or Direct."]],
 featT:"Everything turns in one place",
 feat:[["The day dial","Drag the + to the right hour to create. Weather, sunrise, sunset and moon on the dial."],["Hyperfocus Mode","Live on the iPhone Lock Screen and Dynamic Island. +15 min when the idea is flowing."],["Checklist and projects","Deadlines with countdown and urgency colors. Each project is a slice, each task a step."],["Week grid","Reorganize by dragging, like in Calendar."],["Routine and medicines","Wake up, lunch, gym, sleep and doses in the background of the dial, with alarms."],["Widgets and Siri","The dial on your Home Screen, Live Activity and Shortcuts."]],
@@ -126,7 +132,7 @@ privT:"Your data is yours",priv:"Hiperfoco has no server of its own and does not
 faqT:"Frequently asked questions",
 faq:[["Is it free?","For the first 7 days all of Hiperfoco Pro is open. After that, the TODAY dial, the checklist, 1 project and the routine stay free forever."],["What does Pro unlock?","Week and month, unlimited projects, repeating tasks, the live Lock Screen timer, Hyperfocus Mode with coaches, ranking and focus tools."],["Is it only for ADHD?","No. It works for anyone with a busy day. It was made for people who think in pictures and get distracted easily. It is not a medical treatment."],["Does it use my calendar?","Yes. Events show on the dial and sync both ways."]],
 endT:"Start with 5 minutes.",end:"Hiperfoco makes the start small.",terms:"Terms of use",privL:"Privacy policy",support:"Support:"},
-es:{ev:["Despertar","Trabajo","Almuerzo","Proyecto","Gimnasio","Dormir"],free:"Tiempo libre",until:"hasta",drag:"Arrastra la rueda y recorre tu día",go:"⚡ Hiperenfocar 5 min",stop:"Parar",coach:["Sócrates preguntaría: ¿de verdad necesitas esa pestaña?","Solo 5 minutos. Hasta la pereza aguanta.","Séneca avisó: el tiempo no vuelve.","Tu celular sobrevive sin ti. Lo prometo.","Ya empezaste. Lo peor pasó."],done:"¡Hecho! Imagina esto con todo tu día.",html:"es",title:"Hiperfoco · Tu día en una rueda de 24 horas",nav1:"Cómo funciona",nav2:"Funciones",nav3:"Privacidad",get:"Descargar",tag:"Tu intensidad. Una dirección.",h1a:"Tu día en una",h1b:"rueda de 24 horas.",lead:"¿Tu cabeza tiene mil pestañas abiertas? Mira todo el día de un vistazo, toca Hiperenfocar y deja que un entrenador te saque de la procrastinación.",chips:"• Gratis para empezar • iPhone, iPad y Android • Sin servidor propio",dl:"Descargar en el",av:"Disponible en",shotsT:"Míralo por dentro",howT:"Cómo funciona",
+es:{scr:[["","Rueda de citas"],["","Rueda de proyectos"]],go:"⚡ Hiperenfocar 5 min",stop:"Parar",coach:["Sócrates preguntaría: ¿de verdad necesitas esa pestaña?","Solo 5 minutos. Hasta la pereza aguanta.","Séneca avisó: el tiempo no vuelve.","Tu celular sobrevive sin ti. Lo prometo.","Ya empezaste. Lo peor pasó."],done:"¡Hecho! Imagina esto con todo tu día.",html:"es",title:"Hiperfoco · Tu día en una rueda de 24 horas",nav1:"Cómo funciona",nav2:"Funciones",nav3:"Privacidad",get:"Descargar",tag:"Tu intensidad. Una dirección.",h1a:"Tu día en una",h1b:"rueda de 24 horas.",lead:"¿Tu cabeza tiene mil pestañas abiertas? Mira todo el día de un vistazo, toca Hiperenfocar y deja que un entrenador te saque de la procrastinación.",chips:"• Gratis para empezar • iPhone, iPad y Android • Sin servidor propio",dl:"Descargar en el",av:"Disponible en",shotsT:"Míralo por dentro",howT:"Cómo funciona",
 how:[["Mira tu día","Eventos del Calendario en la rueda: lo que pasó, lo que viene y cuánto tiempo libre queda."],["Toca Hiperenfocar","Cuenta regresiva grande. Empieza con 5 minutos: lo difícil es empezar."],["Que te pidan cuentas","Elige tu entrenador: Filósofo Ácido, Comediante, Entrenador Deportivo, Con cariño o Directo."]],
 featT:"Todo gira en el mismo lugar",
 feat:[["Rueda del día","Arrastra el + hasta la hora para crear. Clima, salida y puesta del sol y de la luna en la rueda."],["Modo Hiperfoco","En vivo en la pantalla bloqueada y la Dynamic Island del iPhone. +15 min cuando la idea fluye."],["Pendientes y proyectos","Fechas límite con cuenta regresiva y color de urgencia. Cada proyecto es una rebanada."],["Semana en cuadrícula","Reorganiza arrastrando, como en el Calendario."],["Rutina y medicinas","Despertar, almuerzo, gimnasio, dormir y dosis al fondo de la rueda, con alarma."],["Widgets y Siri","La rueda en la pantalla de inicio, Actividad en Vivo y Atajos."]],
@@ -155,48 +161,32 @@ const theme=v=>{document.documentElement.dataset.theme=v;$("#theme").textContent
 theme(store("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));
 $("#theme").onclick=()=>{const v=document.documentElement.dataset.theme==="dark"?"light":"dark";store("theme",v);theme(v)};
 
-// Roda de 24 h: eventos, ponteiro arrastável e demonstração do Modo Hiperfoco
-const EV=[[7,8,"#9db8e8"],[9,11.5,"#f0b84c"],[12,13,"#e8a0b0"],[14,16.5,"#f0b84c"],[18,19.5,"#8fcf9d"],[22.5,24,"#b7a6e8"]];
-const P=(r,h)=>{const a=h/24*2*Math.PI-Math.PI/2;return[200+r*Math.cos(a),200+r*Math.sin(a)]};
-const hm=h=>{const m=Math.round(h*60)%1440;return String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
-const nowH=()=>{const d=new Date();return d.getHours()+d.getMinutes()/60};
-let pick=null,back=null,run=null;
-function dial(){
- let s='<circle cx="200" cy="200" r="198" fill="#3a3941"/><circle cx="200" cy="200" r="178" fill="#f6f4ee"/><circle cx="200" cy="200" r="150" fill="#2b2a31"/>';
- EV.forEach(([a,b,c],i)=>{const m=(a+b)/2,[x,y]=P(98,m),deg=m*15-90;
-  s+=`<g class="ev" data-i="${i}" style="animation-delay:${i*90}ms"><path d="M200 200L${P(150,a)}A150 150 0 0 1 ${P(150,b)}Z" fill="${c}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="${b-a<1.5?10:12}" font-weight="700" fill="#1d1a22" transform="rotate(${deg>90?deg+180:deg} ${x} ${y})">${T[L].ev[i]}</text></g>`});
- for(let h=0;h<24;h++){const[x,y]=P(164,h);s+=h%3?`<circle cx="${x}" cy="${y}" r="2" fill="#77736a"/>`:`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#26242b">${h}h</text>`}
- s+='<g id="hand"><path d="M200 200V30" stroke="#e5443a" stroke-width="4" stroke-linecap="round"/><circle cx="200" cy="34" r="8" fill="#e5443a"/></g><circle id="ring" cx="200" cy="200" r="188" fill="none" stroke="#f0b84c" stroke-width="14" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 200 200)"/><g id="hub"><circle cx="200" cy="200" r="34" fill="#121115"/><circle cx="200" cy="200" r="22" fill="#f0b84c"/><path d="M200 190v20M190 200h20" stroke="#16120a" stroke-width="3.5" stroke-linecap="round"/></g>';
- $("#dial").innerHTML=s;paint();
-}
+// Rodas reais do app (compromissos e projetos) e demonstração do Modo Hiperfoco
+const R=["hoje","projetos"];let view=0,run=null;
 function paint(){
+ const t=T[L],s=t.scr[view],src=`img/${L}/roda_${R[view]}.webp`;
+ if($("#roda").getAttribute("src")!==src)$("#roda").src=src;
+ $("#roda").alt=s[1];$("#pn").textContent=s[1];
  if(run)return;
- const t=T[L],h=pick??nowH(),i=EV.findIndex(([a,b])=>h>=a&&h<b),next=EV.findIndex(([a])=>a>h);
- $("#hand").setAttribute("transform",`rotate(${h*15} 200 200)`);
- $$("#dial .ev").forEach(g=>g.classList.toggle("on",+g.dataset.i===i));
- let head;
- if(i>=0)head=`${t.ev[i]} · ${t.until} ${hm(EV[i][1])}`;
- else{const left=Math.round(((next<0?EV[0][0]+24:EV[next][0])-h)*60);head=`${t.free}: ${left/60|0}h${String(left%60).padStart(2,"0")}`}
- $("#now").innerHTML=`${hm(h)} · ${head}<small>${t.drag}</small>`;
- $("#focus").textContent=t.go;
+ $("#ph").textContent="";$("#pp").textContent="";$("#focus").textContent=t.go;
 }
-const scrub=e=>{const r=$("#dial").getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;pick=(Math.atan2(x,-y)/(2*Math.PI)*24+24)%24;paint()};
-$("#dial").onpointerdown=e=>{if(run)return;clearTimeout(back);$("#dial").setPointerCapture(e.pointerId);scrub(e)};
-$("#dial").onpointermove=e=>{if(!run&&e.buttons)scrub(e)};
-$("#dial").onpointerup=()=>{back=setTimeout(()=>{pick=null;paint()},5000)};
-function stop(done){clearInterval(run);run=null;pick=null;$("#ring").setAttribute("stroke-dasharray","0 100");paint();if(done)$("#now").textContent=T[L].done}
+let turning=0;
+function turn(){clearTimeout(turning);$("#roda").classList.add("out");turning=setTimeout(()=>{view=1-view;paint();$("#roda").classList.remove("out")},300)}
+$("#prev").onclick=$("#next").onclick=$("#roda").onclick=turn;
+let auto=setInterval(()=>{if(!run&&!document.hidden)turn()},6000);
+$(".stage").addEventListener("pointerdown",()=>clearInterval(auto));
+function stop(done){clearInterval(run);run=null;paint();if(done)$("#pp").textContent=T[L].done}
 $("#focus").onclick=()=>{
  if(run)return stop();
  const end=Date.now()+3e5;
  const step=()=>{const left=Math.max(0,Math.round((end-Date.now())/1000)),t=T[L];if(!left)return stop(true);
-  $("#ring").setAttribute("stroke-dasharray",`${100-left/3} 100`);
-  $("#now").innerHTML=`${left/60|0}:${String(left%60).padStart(2,"0")}<small>${t.coach[((300-left)/6|0)%t.coach.length]}</small>`;
+  $("#ph").textContent=`${left/60|0}:${String(left%60).padStart(2,"0")}`;
+  $("#pp").textContent=t.coach[((300-left)/6|0)%t.coach.length];
   $("#focus").textContent=t.stop};
  run=setInterval(step,250);step();
 };
-setInterval(paint,3e4);
-render();dial();
-$("#lang").addEventListener("click",()=>{if(run)stop();dial()});
+render();paint();
+$("#lang").addEventListener("click",()=>{if(run)stop();paint()});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.05});
 $$("section h2,#how .card,#feat .card,#shots").forEach(e=>{e.classList.add("reveal");io.observe(e)});
 </script>
