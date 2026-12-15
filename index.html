@@ -66,12 +66,21 @@ h1 em{font-style:normal;color:var(--gold);display:block}
 .store{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:8px 20px;background:var(--fg);color:var(--bg);line-height:1.25}
 .store small{font-size:11px;opacity:.75}.store b{font-size:18px}
 .chips{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted)}
-.stage{--w:290px;justify-self:center;width:calc(var(--w)*1.3);max-width:100%;text-align:center}
-.mock{position:relative;height:calc(var(--w)*2.16)}
-.phone{position:absolute;left:0;top:0;width:var(--w);height:100%;background:#fbfaf8;border:10px solid #1d1d1f;border-radius:48px;box-shadow:0 30px 60px #0005}
-.phone:before{content:"";position:absolute;top:10px;left:50%;width:34%;height:24px;margin-left:-17%;border-radius:20px;background:#1d1d1f}
-#roda{position:absolute;left:10px;bottom:calc(var(--w)*.05);height:calc(var(--w)*2.05);width:auto;filter:drop-shadow(0 18px 24px #0004);cursor:pointer;transform-origin:left 50%;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
-#roda.out{transform:rotate(-70deg);opacity:0}
+.stage{--w:min(380px,86vw);justify-self:center;width:calc(var(--w) + 24px);max-width:100%;text-align:center;margin:0 auto}
+.mock{position:relative;height:calc(var(--w)*2.16);cursor:pointer}
+.phone{position:absolute;left:0;top:0;width:var(--w);height:100%;background:#232326;border:10px solid #121214;border-radius:54px;overflow:hidden;box-shadow:0 0 0 2px #3c3c43,inset 0 0 0 1px #ffffff22,0 40px 80px #0006}
+.sc2{position:absolute;inset:0;background:#232326}
+.pnl{position:absolute;left:50%;top:50%;width:105%;aspect-ratio:1000/1407;transform:translate(-50%,-50%);opacity:0;transition:opacity .7s;-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
+.pnl.on{opacity:1}
+.pnl img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pnl .disc{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);animation:spn 46s linear infinite}
+.pnl .disc img{position:absolute;inset:0}
+.pnl.r .disc{animation-name:spr;animation-duration:58s}
+@keyframes spn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes spr{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+.stt{position:absolute;top:14px;left:0;right:0;display:flex;justify-content:space-between;padding:0 34px;color:#fff;font:600 15px -apple-system,sans-serif;z-index:3}
+.di{position:absolute;top:11px;left:50%;width:30%;height:26px;margin-left:-15%;border-radius:20px;background:#000;z-index:4}
+.hi{position:absolute;bottom:8px;left:50%;width:34%;height:5px;margin-left:-17%;border-radius:3px;background:#ffffffcc;z-index:3}
 .arrows{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:16px;font-weight:600}
 .arrows button{width:32px;height:32px;border-radius:50%;border:1px solid var(--fg);background:none;color:var(--fg);cursor:pointer;font-size:16px}
 #ph{font-size:56px;font-weight:300;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -98,7 +107,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{text-decoration:unde
  nav{display:none}
  .hero .w{grid-template-columns:1fr;padding-top:32px;padding-bottom:32px}
  .shots img{width:220px}
- .stage{--w:min(260px,68vw)}
+ .stage{--w:min(340px,84vw)}
 }
 </style>
 </head>
@@ -148,7 +157,10 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{text-decoration:unde
 
 <section id="teste"><div class="w"><h2 data-t="testT"></h2>
  <div class="stage">
-  <div class="mock"><div class="phone"></div><img id="roda" alt=""></div>
+  <div class="mock" id="mock"><div class="phone"><div class="sc2">
+   <div class="pnl on" data-v="0"><img src="img/duo/esq.webp" alt=""><div class="disc" style="left:50%;top:50.27%;width:88.92%"><img src="img/duo/disco_esq.webp" alt=""></div><img src="img/duo/topo_esq.webp" alt=""></div>
+   <div class="pnl r" data-v="1"><img src="img/duo/dir.webp" alt=""><div class="disc" style="left:49.72%;top:50.27%;width:92.57%"><img src="img/duo/disco_dir.webp" alt=""></div><img src="img/duo/topo_dir.webp" alt=""></div>
+  </div><div class="stt"><span>9:41</span><span>5G ▮</span></div><i class="di"></i><i class="hi"></i></div></div>
   <div class="arrows"><button id="prev" aria-label="‹">‹</button><span id="pn"></span><button id="next" aria-label="›">›</button></div>
   <div aria-live="polite"><div id="ph"></div><p id="pp"></p></div>
   <button id="focus"></button>
@@ -263,15 +275,15 @@ addEventListener("scroll",req,{passive:true});addEventListener("resize",req);
 // Rodas reais do app (compromissos e projetos) e demonstração do Modo Hiperfoco
 const R=["hoje","projetos"];let view=0,run=null;
 function paint(){
- const t=T[L],s=t.scr[view],src=`img/${L}/roda_${R[view]}.webp`;
- if($("#roda").getAttribute("src")!==src)$("#roda").src=src;
- $("#roda").alt=s[1];$("#pn").textContent=s[1];
+ const t=T[L],s=t.scr[view];
+ $$(".pnl").forEach(n=>n.classList.toggle("on",+n.dataset.v===view));
+ $("#mock").setAttribute("aria-label",s[1]);$("#pn").textContent=s[1];
  if(run)return;
  $("#ph").textContent="";$("#pp").textContent="";$("#focus").textContent=t.go;
 }
 let turning=0;
-function turn(){clearTimeout(turning);$("#roda").classList.add("out");turning=setTimeout(()=>{view=1-view;paint();$("#roda").classList.remove("out")},300)}
-$("#prev").onclick=$("#next").onclick=$("#roda").onclick=turn;
+function turn(){view=1-view;paint()}
+$("#prev").onclick=$("#next").onclick=$("#mock").onclick=turn;
 let auto=setInterval(()=>{if(!run&&!document.hidden)turn()},6000);
 $(".stage").addEventListener("pointerdown",()=>clearInterval(auto));
 function stop(done){clearInterval(run);run=null;paint();if(done)$("#pp").textContent=T[L].done}
