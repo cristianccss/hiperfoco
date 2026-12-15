@@ -28,7 +28,31 @@ nav a{padding:6px 8px;font-size:14px;color:var(--muted)}nav a:hover{color:var(--
 .ctl{font:600 13px inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:99px;height:32px;min-width:32px;padding:0 8px;cursor:pointer}
 .get{background:var(--gold);color:var(--on);border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px}
 .hero{position:relative}
-.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero .w{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:48px;padding-bottom:40px;text-align:center}
+.hero .lead{margin:0 auto}.hero .stores,.hero .chips{justify-content:center}
+.hero:before{content:"";position:absolute;left:50%;bottom:-40px;width:min(1000px,120vw);height:560px;transform:translateX(-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 22%,transparent),transparent);pointer-events:none}
+.hero .w{position:relative}
+.duo{--hw:min(400px,42vw);width:100%;display:flex;flex-direction:column;align-items:center;perspective:2200px;margin-top:16px}
+.rig{position:relative;width:calc(var(--hw)*2);height:calc(var(--hw)*1.41);transform-style:preserve-3d;transform:translateX(calc(var(--hw)/2)) rotateX(4deg) rotateY(-9deg);transition:transform 1.7s cubic-bezier(.65,0,.25,1);cursor:pointer}
+.duo.open .rig{transform:translateX(0) rotateX(0) rotateY(0)}
+.half,.face{position:absolute;top:0;width:var(--hw);height:100%;background:#0b0b0e;border:clamp(4px,.9vw,8px) solid #141417;overflow:hidden;box-shadow:0 0 0 1px #ffffff1f inset,0 40px 80px #0008}
+.half.L{left:0;border-radius:36px 6px 6px 36px;transform:translateZ(-1px);transition:border-radius 1.7s}
+.duo:not(.open) .half.L{border-radius:36px}
+.flap{position:absolute;left:var(--hw);top:0;width:var(--hw);height:100%;transform-origin:left center;transform-style:preserve-3d;transform:rotateY(-180deg);transition:transform 1.7s cubic-bezier(.65,0,.25,1)}
+.duo.open .flap{transform:rotateY(0)}
+.face{left:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{border-radius:6px 36px 36px 6px}
+.face.back{transform:rotateY(180deg);border-radius:36px}
+.half img,.face img{width:100%;height:100%;object-fit:cover;display:block}
+.hinge{position:absolute;left:calc(var(--hw) - 5px);top:2%;width:10px;height:96%;border-radius:4px;background:linear-gradient(90deg,#0a0a0c,#3a3a42 45%,#0a0a0c);opacity:0;transition:opacity 1.2s .4s;transform:translateZ(2px)}
+.duo.open .hinge{opacity:1}
+.floor{width:calc(var(--hw)*1.6);height:26px;margin-top:22px;border-radius:50%;background:radial-gradient(closest-side,#0009,transparent);transition:width 1.7s;transform:translateX(0)}
+.duo.open .floor{width:calc(var(--hw)*2.2)}
+.seg{display:flex;gap:4px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px}
+.seg button{font:600 14px inherit;border:0;border-radius:99px;padding:8px 18px;background:none;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--gold);color:var(--on)}
+.cap{color:var(--muted);font-size:15px;margin-top:10px;min-height:1.5em}
+#teste .stage{margin:0 auto}
 .tag{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font-size:13px;color:var(--gold);font-weight:600}
 h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.045em;margin:16px 0;font-weight:500}
 h1 em{font-style:normal;color:var(--gold);display:block}
@@ -50,7 +74,7 @@ h1 em{font-style:normal;color:var(--gold);display:block}
 #ph:empty,#pp:empty{display:none}
 #focus{margin-top:12px;font:700 17px inherit;background:var(--gold);color:var(--on);border:0;border-radius:99px;padding:12px 24px;cursor:pointer}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){#roda{transition:none}.reveal{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){#roda,.rig,.flap,.half,.hinge,.floor{transition:none!important}.reveal{opacity:1;transform:none;transition:none}}
 section{padding:48px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;line-height:1.1;margin-bottom:24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
@@ -91,13 +115,26 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{text-decoration:unde
   <div class="stores"></div>
   <div class="chips" data-t="chips"></div>
  </div>
+ <div class="duo" id="duo">
+  <div class="rig" id="rig" role="img" data-aria="duoA">
+   <div class="half L"><img src="img/duo/esq.webp" alt=""></div>
+   <div class="flap"><div class="face front"><img src="img/duo/dir.webp" alt=""></div><div class="face back"><img src="img/duo/fora.webp" alt=""></div></div>
+   <div class="hinge"></div>
+  </div>
+  <div class="floor"></div>
+  <div class="seg"><button id="sC"></button><button id="sO"></button></div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+ </div>
+</div></div>
+
+<section id="teste"><div class="w"><h2 data-t="testT"></h2>
  <div class="stage">
   <div class="mock"><div class="phone"></div><img id="roda" alt=""></div>
   <div class="arrows"><button id="prev" aria-label="‹">‹</button><span id="pn"></span><button id="next" aria-label="›">›</button></div>
   <div aria-live="polite"><div id="ph"></div><p id="pp"></p></div>
   <button id="focus"></button>
  </div>
-</div></div>
+</div></section>
 
 <section id="telas"><div class="w"><h2 data-t="shotsT"></h2><div class="shots" id="shots"></div></div></section>
 <section id="como"><div class="w"><h2 data-t="howT"></h2><div class="grid" id="how"></div></div></section>
@@ -116,7 +153,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{text-decoration:unde
 
 <script>
 const T={
-pt:{scr:[["","Roda de compromissos"],["","Roda de projetos"]],go:"⚡ Hiperfocar 5 min",stop:"Parar",coach:["Sócrates perguntaria: essa aba é mesmo necessária?","Só 5 minutos. Até a preguiça aguenta.","Sêneca avisou: o tempo não volta.","O celular sobrevive sem você. Prometo.","Começou. O pior já passou."],done:"Feito! Imagine isso com o seu dia inteiro.",html:"pt-BR",title:"Hiperfoco · Seu dia numa roda de 24 horas",nav1:"Como funciona",nav2:"Recursos",nav3:"Privacidade",get:"Baixar",tag:"Sua intensidade. Uma direção.",h1a:"Seu dia numa",h1b:"roda de 24 horas.",lead:"Sua cabeça tem mil abas abertas? Veja o dia inteiro num relance, aperte Hiperfocar e deixe um treinador te tirar da procrastinação.",chips:"• Grátis para começar • iPhone, iPad e Android • Sem servidor próprio",dl:"Baixar na",av:"Disponível no",shotsT:"Veja por dentro",howT:"Como funciona",
+pt:{testT:"Experimente: aperte Hiperfocar",duoC:"Fechado: a roda de compromissos na tela de fora.",duoO:"Aberto: compromissos e projetos lado a lado.",sC:"Fechado",sO:"Aberto",duoA:"iPhone Duo fechado e aberto com o Hiperfoco",scr:[["","Roda de compromissos"],["","Roda de projetos"]],go:"⚡ Hiperfocar 5 min",stop:"Parar",coach:["Sócrates perguntaria: essa aba é mesmo necessária?","Só 5 minutos. Até a preguiça aguenta.","Sêneca avisou: o tempo não volta.","O celular sobrevive sem você. Prometo.","Começou. O pior já passou."],done:"Feito! Imagine isso com o seu dia inteiro.",html:"pt-BR",title:"Hiperfoco · Seu dia numa roda de 24 horas",nav1:"Como funciona",nav2:"Recursos",nav3:"Privacidade",get:"Baixar",tag:"Sua intensidade. Uma direção.",h1a:"Seu dia numa",h1b:"roda de 24 horas.",lead:"Sua cabeça tem mil abas abertas? Veja o dia inteiro num relance, aperte Hiperfocar e deixe um treinador te tirar da procrastinação.",chips:"• Grátis para começar • iPhone, iPad e Android • Sem servidor próprio",dl:"Baixar na",av:"Disponível no",shotsT:"Veja por dentro",howT:"Como funciona",
 how:[["Veja o dia","Compromissos do Calendário na roda: o que passou, o que vem agora e quanto tempo livre sobra."],["Toque em Hiperfocar","Contagem regressiva grande. Comece com 5 minutos: o difícil é começar."],["Seja cobrado","Escolha o treinador: Filósofo Ácido, Comediante, Técnico Esportivo, Com carinho ou Direto."]],
 featT:"Tudo gira no mesmo lugar",
 feat:[["Roda do dia","Arraste o + até a hora certa para criar. Tempo, nascer e pôr do sol e da lua na própria roda."],["Modo Hiperfoco","Ao vivo na tela bloqueada e na Ilha Dinâmica do iPhone. +15 min quando a ideia está fluindo."],["Checklist e projetos","Prazos com contagem e cor de urgência. Cada projeto é uma fatia, cada tarefa um passo."],["Semana em grade","Reorganize arrastando, como no Calendário."],["Rotina e remédios","Acordar, almoço, academia, dormir e doses no fundo da roda, com alarme."],["Widgets e Siri","Roda na tela inicial, Atividade ao Vivo e Atalhos."]],
@@ -124,7 +161,7 @@ privT:"Seus dados são seus",priv:"O Hiperfoco não tem servidor próprio e não
 faqT:"Perguntas frequentes",
 faq:[["É grátis?","Nos primeiros 7 dias todo o Hiperfoco Pro fica aberto. Depois, a roda HOJE, o checklist, 1 projeto e a rotina continuam grátis para sempre."],["O que o Pro libera?","Semana e mês, projetos sem limite, tarefas que se repetem, timer ao vivo na tela bloqueada, Modo Hiperfoco com treinadores, ranking e ferramentas de foco."],["É só para quem tem TDAH?","Não. Serve para qualquer pessoa com o dia cheio. Foi pensado para quem pensa em imagens e se distrai fácil. Não é tratamento médico."],["Usa o meu calendário?","Sim. Os compromissos aparecem na roda e sincronizam nos dois sentidos."]],
 endT:"Comece com 5 minutos.",end:"O Hiperfoco faz o começo ficar pequeno.",terms:"Termos de uso",privL:"Política de privacidade",support:"Suporte:"},
-en:{scr:[["","Appointment dial"],["","Project dial"]],go:"⚡ Hyperfocus 5 min",stop:"Stop",coach:["Socrates would ask: do you really need that tab?","Just 5 minutes. Even laziness can take it.","Seneca warned you: time does not come back.","Your phone will survive without you. Promise.","You started. The worst is over."],done:"Done! Now picture this with your whole day.",html:"en",title:"Hiperfoco · Your day on a 24-hour dial",nav1:"How it works",nav2:"Features",nav3:"Privacy",get:"Download",tag:"Your intensity. One direction.",h1a:"Your day on a",h1b:"24-hour dial.",lead:"Too many tabs open in your head? See your whole day at a glance, tap Hyperfocus and let a coach pull you out of procrastination.",chips:"• Free to start • iPhone, iPad and Android • No server of its own",dl:"Download on the",av:"Get it on",shotsT:"Look inside",howT:"How it works",
+en:{testT:"Try it: tap Hyperfocus",duoC:"Closed: the appointment dial on the outer screen.",duoO:"Open: appointments and projects side by side.",sC:"Closed",sO:"Open",duoA:"iPhone Duo closed and open, running Hiperfoco",scr:[["","Appointment dial"],["","Project dial"]],go:"⚡ Hyperfocus 5 min",stop:"Stop",coach:["Socrates would ask: do you really need that tab?","Just 5 minutes. Even laziness can take it.","Seneca warned you: time does not come back.","Your phone will survive without you. Promise.","You started. The worst is over."],done:"Done! Now picture this with your whole day.",html:"en",title:"Hiperfoco · Your day on a 24-hour dial",nav1:"How it works",nav2:"Features",nav3:"Privacy",get:"Download",tag:"Your intensity. One direction.",h1a:"Your day on a",h1b:"24-hour dial.",lead:"Too many tabs open in your head? See your whole day at a glance, tap Hyperfocus and let a coach pull you out of procrastination.",chips:"• Free to start • iPhone, iPad and Android • No server of its own",dl:"Download on the",av:"Get it on",shotsT:"Look inside",howT:"How it works",
 how:[["See your day","Calendar events on the dial: what has passed, what comes next and how much free time is left."],["Tap Hyperfocus","A big countdown. Start with 5 minutes: starting is the hard part."],["Get held to it","Pick your coach: Acid Philosopher, Comedian, Sports Coach, Gentle or Direct."]],
 featT:"Everything turns in one place",
 feat:[["The day dial","Drag the + to the right hour to create. Weather, sunrise, sunset and moon on the dial."],["Hyperfocus Mode","Live on the iPhone Lock Screen and Dynamic Island. +15 min when the idea is flowing."],["Checklist and projects","Deadlines with countdown and urgency colors. Each project is a slice, each task a step."],["Week grid","Reorganize by dragging, like in Calendar."],["Routine and medicines","Wake up, lunch, gym, sleep and doses in the background of the dial, with alarms."],["Widgets and Siri","The dial on your Home Screen, Live Activity and Shortcuts."]],
@@ -132,7 +169,7 @@ privT:"Your data is yours",priv:"Hiperfoco has no server of its own and does not
 faqT:"Frequently asked questions",
 faq:[["Is it free?","For the first 7 days all of Hiperfoco Pro is open. After that, the TODAY dial, the checklist, 1 project and the routine stay free forever."],["What does Pro unlock?","Week and month, unlimited projects, repeating tasks, the live Lock Screen timer, Hyperfocus Mode with coaches, ranking and focus tools."],["Is it only for ADHD?","No. It works for anyone with a busy day. It was made for people who think in pictures and get distracted easily. It is not a medical treatment."],["Does it use my calendar?","Yes. Events show on the dial and sync both ways."]],
 endT:"Start with 5 minutes.",end:"Hiperfoco makes the start small.",terms:"Terms of use",privL:"Privacy policy",support:"Support:"},
-es:{scr:[["","Rueda de citas"],["","Rueda de proyectos"]],go:"⚡ Hiperenfocar 5 min",stop:"Parar",coach:["Sócrates preguntaría: ¿de verdad necesitas esa pestaña?","Solo 5 minutos. Hasta la pereza aguanta.","Séneca avisó: el tiempo no vuelve.","Tu celular sobrevive sin ti. Lo prometo.","Ya empezaste. Lo peor pasó."],done:"¡Hecho! Imagina esto con todo tu día.",html:"es",title:"Hiperfoco · Tu día en una rueda de 24 horas",nav1:"Cómo funciona",nav2:"Funciones",nav3:"Privacidad",get:"Descargar",tag:"Tu intensidad. Una dirección.",h1a:"Tu día en una",h1b:"rueda de 24 horas.",lead:"¿Tu cabeza tiene mil pestañas abiertas? Mira todo el día de un vistazo, toca Hiperenfocar y deja que un entrenador te saque de la procrastinación.",chips:"• Gratis para empezar • iPhone, iPad y Android • Sin servidor propio",dl:"Descargar en el",av:"Disponible en",shotsT:"Míralo por dentro",howT:"Cómo funciona",
+es:{testT:"Pruébalo: toca Hiperenfocar",duoC:"Cerrado: la rueda de citas en la pantalla exterior.",duoO:"Abierto: citas y proyectos lado a lado.",sC:"Cerrado",sO:"Abierto",duoA:"iPhone Duo cerrado y abierto con Hiperfoco",scr:[["","Rueda de citas"],["","Rueda de proyectos"]],go:"⚡ Hiperenfocar 5 min",stop:"Parar",coach:["Sócrates preguntaría: ¿de verdad necesitas esa pestaña?","Solo 5 minutos. Hasta la pereza aguanta.","Séneca avisó: el tiempo no vuelve.","Tu celular sobrevive sin ti. Lo prometo.","Ya empezaste. Lo peor pasó."],done:"¡Hecho! Imagina esto con todo tu día.",html:"es",title:"Hiperfoco · Tu día en una rueda de 24 horas",nav1:"Cómo funciona",nav2:"Funciones",nav3:"Privacidad",get:"Descargar",tag:"Tu intensidad. Una dirección.",h1a:"Tu día en una",h1b:"rueda de 24 horas.",lead:"¿Tu cabeza tiene mil pestañas abiertas? Mira todo el día de un vistazo, toca Hiperenfocar y deja que un entrenador te saque de la procrastinación.",chips:"• Gratis para empezar • iPhone, iPad y Android • Sin servidor propio",dl:"Descargar en el",av:"Disponible en",shotsT:"Míralo por dentro",howT:"Cómo funciona",
 how:[["Mira tu día","Eventos del Calendario en la rueda: lo que pasó, lo que viene y cuánto tiempo libre queda."],["Toca Hiperenfocar","Cuenta regresiva grande. Empieza con 5 minutos: lo difícil es empezar."],["Que te pidan cuentas","Elige tu entrenador: Filósofo Ácido, Comediante, Entrenador Deportivo, Con cariño o Directo."]],
 featT:"Todo gira en el mismo lugar",
 feat:[["Rueda del día","Arrastra el + hasta la hora para crear. Clima, salida y puesta del sol y de la luna en la rueda."],["Modo Hiperfoco","En vivo en la pantalla bloqueada y la Dynamic Island del iPhone. +15 min cuando la idea fluye."],["Pendientes y proyectos","Fechas límite con cuenta regresiva y color de urgencia. Cada proyecto es una rebanada."],["Semana en cuadrícula","Reorganiza arrastrando, como en el Calendario."],["Rutina y medicinas","Despertar, almuerzo, gimnasio, dormir y dosis al fondo de la rueda, con alarma."],["Widgets y Siri","La rueda en la pantalla de inicio, Actividad en Vivo y Atajos."]],
@@ -154,12 +191,23 @@ function render(){
  $$(".stores").forEach(e=>e.innerHTML=`<a class="store" href="https://apps.apple.com/app/id6836546202"><small>${t.dl}</small><b>App Store</b></a><a class="store" href="https://play.google.com/store/apps/details?id=com.cristianstassun.hiperfoco&hl=${gp}"><small>${t.av}</small><b>Google Play</b></a>`);
  $("#shots").innerHTML=SHOTS.map((s,i)=>`<img src="img/${L}/${s}.jpg" alt="Hiperfoco ${i+1}" width="640" height="1385" loading="lazy">`).join("");
  $("#how").innerHTML=cards(t.how,1);$("#feat").innerHTML=cards(t.feat);
+ duoText();
  $("#qa").innerHTML=t.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 }
 $("#lang").onclick=()=>{L={pt:"en",en:"es",es:"pt"}[L];store("lang",L);render()};
 const theme=v=>{document.documentElement.dataset.theme=v;$("#theme").textContent=v==="dark"?"☀︎":"☾"};
 theme(store("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));
 $("#theme").onclick=()=>{const v=document.documentElement.dataset.theme==="dark"?"light":"dark";store("theme",v);theme(v)};
+
+// Cena do iPhone Duo: fechado (tela de fora) abre e mostra as duas telas
+let duoOpen=false,duoAuto=true,duoTimer=null,duoSeen=false;
+function duoText(){const t=T[L];$("#sC").textContent=t.sC;$("#sO").textContent=t.sO;$("#rig").setAttribute("aria-label",t.duoA);$("#cap").textContent=duoOpen?t.duoO:t.duoC;$("#sC").classList.toggle("on",!duoOpen);$("#sO").classList.toggle("on",duoOpen)}
+function duoSet(v){duoOpen=v;$("#duo").classList.toggle("open",v);duoText()}
+function duoLoop(){clearTimeout(duoTimer);if(!duoAuto||!duoSeen)return;duoTimer=setTimeout(()=>{duoSet(!duoOpen);duoLoop()},duoOpen?7000:2600)}
+function duoUser(v){duoAuto=false;clearTimeout(duoTimer);duoSet(v)}
+$("#sC").onclick=()=>duoUser(false);$("#sO").onclick=()=>duoUser(true);$("#rig").onclick=()=>duoUser(!duoOpen);
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){duoAuto=false;duoSet(true)}
+else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){duoSeen=true;duoLoop();o.disconnect()}},{threshold:.4}).observe($("#duo"));
 
 // Rodas reais do app (compromissos e projetos) e demonstração do Modo Hiperfoco
 const R=["hoje","projetos"];let view=0,run=null;
