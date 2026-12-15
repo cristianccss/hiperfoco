@@ -28,30 +28,35 @@ nav a{padding:6px 8px;font-size:14px;color:var(--muted)}nav a:hover{color:var(--
 .ctl{font:600 13px inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:99px;height:32px;min-width:32px;padding:0 8px;cursor:pointer}
 .get{background:var(--gold);color:var(--on);border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px}
 .hero{position:relative}
-.hero .w{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:48px;padding-bottom:40px;text-align:center}
-.hero .lead{margin:0 auto}.hero .stores,.hero .chips{justify-content:center}
-.hero:before{content:"";position:absolute;left:50%;bottom:-40px;width:min(1000px,120vw);height:560px;transform:translateX(-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 22%,transparent),transparent);pointer-events:none}
-.hero .w{position:relative}
-.duo{--hw:min(400px,42vw);width:100%;display:flex;flex-direction:column;align-items:center;perspective:2200px;margin-top:16px}
-.rig{position:relative;width:calc(var(--hw)*2);height:calc(var(--hw)*1.41);transform-style:preserve-3d;transform:translateX(calc(var(--hw)/2)) rotateX(4deg) rotateY(-9deg);transition:transform 1.7s cubic-bezier(.65,0,.25,1);cursor:pointer}
-.duo.open .rig{transform:translateX(0) rotateX(0) rotateY(0)}
-.half,.face{position:absolute;top:0;width:var(--hw);height:100%;background:#0b0b0e;border:clamp(4px,.9vw,8px) solid #141417;overflow:hidden;box-shadow:0 0 0 1px #ffffff1f inset,0 40px 80px #0008}
-.half.L{left:0;border-radius:36px 6px 6px 36px;transform:translateZ(-1px);transition:border-radius 1.7s}
-.duo:not(.open) .half.L{border-radius:36px}
-.flap{position:absolute;left:var(--hw);top:0;width:var(--hw);height:100%;transform-origin:left center;transform-style:preserve-3d;transform:rotateY(-180deg);transition:transform 1.7s cubic-bezier(.65,0,.25,1)}
-.duo.open .flap{transform:rotateY(0)}
+.hero{position:relative}
+.scene{position:relative;height:420vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.glow{position:absolute;left:50%;top:52%;width:min(1200px,140vw);height:min(1200px,140vw);transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) calc(8% + var(--o,0)*24%),transparent),transparent 70%);pointer-events:none}
+.intro{position:absolute;left:0;right:0;top:clamp(20px,5vh,56px);text-align:center;padding:0 20px;z-index:3;will-change:transform,opacity}
+.intro .lead{margin:0 auto}.intro .stores,.intro .chips{justify-content:center}
+.intro h1{margin:12px 0}
+.after{padding:28px 0 8px;text-align:center}.after .stores{justify-content:center;margin:0}
+.duo{--hw:min(46vw,50vh,540px);position:relative;perspective:2600px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rig{position:relative;width:calc(var(--hw)*2);height:calc(var(--hw)*1.41);transform-style:preserve-3d;will-change:transform}
+.half,.face,.slab{position:absolute;top:0;width:var(--hw);height:100%;border-radius:6px 38px 38px 6px;background:#0b0b0e}
+.slab{left:0;transform:translateZ(var(--z));background:#1b1b1f;border-radius:38px 6px 6px 38px}
+.half,.face:not(.core){border:clamp(4px,.9vw,9px) solid #121215;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff22,0 0 0 2px #3c3c43}
+.half.L{left:0;border-radius:38px 6px 6px 38px;transform:translateZ(-1px)}
+.flap{position:absolute;left:var(--hw);top:0;width:var(--hw);height:100%;transform-origin:left center;transform-style:preserve-3d}
 .face{left:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.face.front{border-radius:6px 36px 36px 6px}
-.face.back{transform:rotateY(180deg);border-radius:36px}
-.half img,.face img{width:100%;height:100%;object-fit:cover;display:block}
-.hinge{position:absolute;left:calc(var(--hw) - 5px);top:2%;width:10px;height:96%;border-radius:4px;background:linear-gradient(90deg,#0a0a0c,#3a3a42 45%,#0a0a0c);opacity:0;transition:opacity 1.2s .4s;transform:translateZ(2px)}
-.duo.open .hinge{opacity:1}
-.floor{width:calc(var(--hw)*1.6);height:26px;margin-top:22px;border-radius:50%;background:radial-gradient(closest-side,#0009,transparent);transition:width 1.7s;transform:translateX(0)}
-.duo.open .floor{width:calc(var(--hw)*2.2)}
-.seg{display:flex;gap:4px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px}
-.seg button{font:600 14px inherit;border:0;border-radius:99px;padding:8px 18px;background:none;color:var(--muted);cursor:pointer}
-.seg button.on{background:var(--gold);color:var(--on)}
-.cap{color:var(--muted);font-size:15px;margin-top:10px;min-height:1.5em}
+.face.core{background:#1b1b1f;backface-visibility:visible;transform:translateZ(-1px);border-radius:6px 38px 38px 6px}
+.face.front{transform:translateZ(2px)}
+.face.back{transform:rotateY(180deg) translateZ(2px);border-radius:38px}
+.duo.closed .half.L{border-radius:38px}
+.scr{position:absolute;inset:0}
+.scr img,.disc img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.disc{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--ang,0deg));will-change:transform}
+.gl{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 28%,#ffffff1c 44%,#ffffff08 52%,transparent 64%);background-size:260% 100%;background-position:var(--gx,0%) 0}
+.sd{position:absolute;inset:0;pointer-events:none;background:#000;opacity:var(--sh,0)}
+.hinge{position:absolute;left:calc(var(--hw) - 6px);top:1.5%;width:12px;height:97%;border-radius:5px;background:linear-gradient(90deg,#08080a,#46464f 45%,#08080a);opacity:var(--hi,0);transform:translateZ(3px)}
+.floor{width:calc(var(--hw)*2.3);height:34px;margin-top:26px;border-radius:50%;background:radial-gradient(closest-side,#000a,transparent);opacity:calc(.75*var(--fo,0));transform:scaleX(var(--fs,.6))}
+.cap{position:absolute;left:0;right:0;bottom:clamp(14px,4vh,40px);text-align:center;color:var(--muted);font-size:16px;padding:0 20px;z-index:3;transition:opacity .35s}
+.cap.sw{opacity:0}
 #teste .stage{margin:0 auto}
 .tag{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font-size:13px;color:var(--gold);font-weight:600}
 h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.045em;margin:16px 0;font-weight:500}
@@ -74,7 +79,7 @@ h1 em{font-style:normal;color:var(--gold);display:block}
 #ph:empty,#pp:empty{display:none}
 #focus{margin-top:12px;font:700 17px inherit;background:var(--gold);color:var(--on);border:0;border-radius:99px;padding:12px 24px;cursor:pointer}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){#roda,.rig,.flap,.half,.hinge,.floor{transition:none!important}.reveal{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.scene{height:auto}.pin{position:relative;height:auto;padding:100px 0 60px}.intro{position:relative;top:0;margin-bottom:32px}.cap{position:relative;margin-top:16px}#roda{transition:none}.reveal{opacity:1;transform:none;transition:none}}
 section{padding:48px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;line-height:1.1;margin-bottom:24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
@@ -107,25 +112,40 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{text-decoration:unde
 </div></header>
 
 <main id="top">
-<div class="hero"><div class="w">
- <div>
-  <span class="tag" data-t="tag"></span>
-  <h1><span data-t="h1a"></span> <em data-t="h1b"></em></h1>
-  <p class="lead" data-t="lead"></p>
-  <div class="stores"></div>
-  <div class="chips" data-t="chips"></div>
- </div>
- <div class="duo" id="duo">
-  <div class="rig" id="rig" role="img" data-aria="duoA">
-   <div class="half L"><img src="img/duo/esq.webp" alt=""></div>
-   <div class="flap"><div class="face front"><img src="img/duo/dir.webp" alt=""></div><div class="face back"><img src="img/duo/fora.webp" alt=""></div></div>
-   <div class="hinge"></div>
+<div class="hero">
+ <div class="scene" id="scene"><div class="pin">
+  <div class="glow" id="glow"></div>
+  <div class="intro" id="intro">
+   <span class="tag" data-t="tag"></span>
+   <h1><span data-t="h1a"></span> <em data-t="h1b"></em></h1>
+   <p class="lead" data-t="lead"></p>
+   <div class="stores"></div>
   </div>
-  <div class="floor"></div>
-  <div class="seg"><button id="sC"></button><button id="sO"></button></div>
+  <div class="duo closed" id="duo">
+   <div class="rig" id="rig" role="img" data-aria="duoA">
+    <div class="slab" style="--z:-4px"></div><div class="slab" style="--z:-7px"></div>
+    <div class="half L"><div class="scr">
+     <img src="img/duo/esq.webp" alt="">
+     <div class="disc" style="left:50%;top:50.27%;width:88.92%;--ang:var(--aL)"><img src="img/duo/disco_esq.webp" alt=""></div>
+     <img src="img/duo/topo_esq.webp" alt="">
+     <i class="gl"></i><i class="sd"></i></div></div>
+    <div class="flap" id="flap">
+     <div class="face core"></div>
+     <div class="face front"><div class="scr">
+      <img src="img/duo/dir.webp" alt="">
+      <div class="disc" style="left:49.72%;top:50.27%;width:92.57%;--ang:var(--aR)"><img src="img/duo/disco_dir.webp" alt=""></div>
+      <img src="img/duo/topo_dir.webp" alt="">
+      <i class="gl"></i><i class="sd"></i></div></div>
+     <div class="face back"><div class="scr"><img src="img/duo/fora.webp" alt=""><i class="gl"></i><i class="sd"></i></div></div>
+    </div>
+    <div class="hinge"></div>
+   </div>
+   <div class="floor"></div>
+  </div>
   <p class="cap" id="cap" aria-live="polite"></p>
- </div>
-</div></div>
+ </div></div>
+ <div class="after"><div class="w"><div class="stores"></div><div class="chips" data-t="chips" style="justify-content:center;margin-top:8px"></div></div></div>
+</div>
 
 <section id="teste"><div class="w"><h2 data-t="testT"></h2>
  <div class="stage">
@@ -199,15 +219,45 @@ const theme=v=>{document.documentElement.dataset.theme=v;$("#theme").textContent
 theme(store("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));
 $("#theme").onclick=()=>{const v=document.documentElement.dataset.theme==="dark"?"light":"dark";store("theme",v);theme(v)};
 
-// Cena do iPhone Duo: fechado (tela de fora) abre e mostra as duas telas
-let duoOpen=false,duoAuto=true,duoTimer=null,duoSeen=false;
-function duoText(){const t=T[L];$("#sC").textContent=t.sC;$("#sO").textContent=t.sO;$("#rig").setAttribute("aria-label",t.duoA);$("#cap").textContent=duoOpen?t.duoO:t.duoC;$("#sC").classList.toggle("on",!duoOpen);$("#sO").classList.toggle("on",duoOpen)}
-function duoSet(v){duoOpen=v;$("#duo").classList.toggle("open",v);duoText()}
-function duoLoop(){clearTimeout(duoTimer);if(!duoAuto||!duoSeen)return;duoTimer=setTimeout(()=>{duoSet(!duoOpen);duoLoop()},duoOpen?7000:2600)}
-function duoUser(v){duoAuto=false;clearTimeout(duoTimer);duoSet(v)}
-$("#sC").onclick=()=>duoUser(false);$("#sO").onclick=()=>duoUser(true);$("#rig").onclick=()=>duoUser(!duoOpen);
-if(matchMedia("(prefers-reduced-motion:reduce)").matches){duoAuto=false;duoSet(true)}
-else new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){duoSeen=true;duoLoop();o.disconnect()}},{threshold:.4}).observe($("#duo"));
+// Cena do iPhone Duo guiada pela rolagem: sobe, abre em 3D e as rodas giram
+const REDUCED=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let capKey="";
+function duoText(){const t=T[L];$("#rig").setAttribute("aria-label",t.duoA);capKey="";frame()}
+const clamp=x=>x<0?0:x>1?1:x,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,seg=(p,a,b)=>clamp((p-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
+let tick=0;
+function frame(){
+ tick=0;
+ const sc=$("#scene"),duo=$("#duo"),rig=$("#rig"),fl=$("#flap"),vh=innerHeight,mob=innerWidth<760;
+ let p=REDUCED?.62:clamp(-sc.getBoundingClientRect().top/(sc.offsetHeight-vh));
+ const hw=rig.offsetWidth/2;
+ const rise=ease(seg(p,0,.16)),a=ease(seg(p,.14,.5)),spin=ease(seg(p,.3,.95));
+ const sC=mob?1.85:1.05;
+ // zoom de cada tela no celular (aberto não cabe grande): foca na esquerda e depois na direita
+ const fz=mob?ease(seg(p,.55,.63))*(1-ease(seg(p,.93,1))):0,pan=ease(seg(p,.74,.83));
+ const s=lerp(sC*lerp(.8,1,rise),1,a)*(1+fz*.88)*(1+(mob?0:.05)*ease(seg(p,.5,1)));
+ const tx=(1-a)*hw/2*s+fz*lerp(hw/2,-hw/2,pan)*s;
+ const ty=lerp(vh*(mob?.44:.38),0,rise);
+ const ry=-24*(1-a)*(1-.5*rise)+9*Math.sin(Math.PI*a)*(1-seg(p,.4,.5));
+ const rx=14*(1-rise)*(1-a)+5*Math.sin(Math.PI*a);
+ rig.style.transform=`translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${s.toFixed(4)}) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+ fl.style.transform=`rotateY(${(-180*(1-a)).toFixed(2)}deg)`;
+ const st=duo.style;
+ st.setProperty("--aL",(360*spin).toFixed(1)+"deg");st.setProperty("--aR",(-360*spin).toFixed(1)+"deg");
+ st.setProperty("--sh",(.6*Math.sin(Math.PI*a)).toFixed(3));
+ st.setProperty("--gx",(100-100*a+ry*2).toFixed(1)+"%");
+ st.setProperty("--hi",clamp((a-.7)/.3).toFixed(2));
+ st.setProperty("--fo",rise.toFixed(3));
+ st.setProperty("--fs",lerp(.6,1,a).toFixed(3));
+ $("#glow").style.setProperty("--o",a.toFixed(3));
+ duo.classList.toggle("closed",a<.02);
+ const it=$("#intro"),ti=1-seg(p,.05,.17);
+ it.style.opacity=ti.toFixed(3);it.style.transform=`translateY(${(-seg(p,0,.2)*90).toFixed(1)}px)`;it.style.pointerEvents=ti<.2?"none":"";
+ const t=T[L],k=p<.3?"duoC":"duoO",cap=$("#cap");
+ cap.style.opacity=p<.04?0:1;
+ if(k!==capKey){capKey=k;cap.textContent=t[k]}
+}
+function req(){if(!tick)tick=requestAnimationFrame(frame)}
+addEventListener("scroll",req,{passive:true});addEventListener("resize",req);
 
 // Rodas reais do app (compromissos e projetos) e demonstração do Modo Hiperfoco
 const R=["hoje","projetos"];let view=0,run=null;
