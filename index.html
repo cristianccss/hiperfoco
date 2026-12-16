@@ -63,8 +63,7 @@ h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.045em;margin
 h1 em{font-style:normal;color:var(--gold);display:block}
 .lead{color:var(--muted);font-size:19px;max-width:32em}
 .stores{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 16px}
-.store{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:8px 20px;background:var(--fg);color:var(--bg);line-height:1.25}
-.store small{font-size:11px;opacity:.75}.store b{font-size:18px}
+.store{display:block;line-height:0}.store img{height:48px;width:auto}
 .chips{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted)}
 .stage{--w:min(380px,86vw);justify-self:center;width:calc(var(--w) + 24px);max-width:100%;text-align:center;margin:0 auto}
 .mock{position:relative;width:var(--w);margin:0 auto}
@@ -217,7 +216,7 @@ function render(){
  $$("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
  $("#lang").textContent=L.toUpperCase();
  const gp={pt:"pt_BR",en:"en",es:"es"}[L];
- $$(".stores").forEach(e=>e.innerHTML=`<a class="store" href="https://apps.apple.com/app/id6836546202"><small>${t.dl}</small><b>App Store</b></a><a class="store" href="https://play.google.com/store/apps/details?id=com.cristianstassun.hiperfoco&hl=${gp}"><small>${t.av}</small><b>Google Play</b></a>`);
+ $$(".stores").forEach(e=>e.innerHTML=`<a class="store" href="https://apps.apple.com/app/id6836546202"><img src="img/badges/apple_${L}.svg" alt="${t.dl} App Store"></a><a class="store" href="https://play.google.com/store/apps/details?id=com.cristianstassun.hiperfoco&hl=${gp}"><img src="img/badges/google_${L}.png" alt="${t.av} Google Play"></a>`);
  $("#shots").innerHTML=SHOTS.map((s,i)=>`<img src="img/${L}/${s}.jpg" alt="Hiperfoco ${i+1}" width="640" height="1385" loading="lazy">`).join("");
  $("#how").innerHTML=cards(t.how,1);$("#feat").innerHTML=cards(t.feat);
  duoText();
