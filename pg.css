@@ -47,3 +47,13 @@ ul,ol{padding-left:22px;margin-bottom:12px}li{margin-bottom:6px}
 .meter{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:2px 0}.meter i{display:block;height:100%;background:var(--gold)}
 .sym{display:grid;grid-template-columns:45% 1fr;gap:8px;align-items:center;margin-bottom:10px;font-size:14px;line-height:1.25}
 .area{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:600;color:var(--gold);margin-bottom:10px}
+.cover{display:block;width:100%;height:auto;border-radius:20px;margin:0 0 14px}
+.lead{font-size:20px}.sci{border-left:5px solid var(--gold)}
+figure{margin:22px 0}figcaption{text-align:center}figcaption b{display:block;font-size:40px;color:var(--gold);line-height:1.2}
+.howto{list-style:none;padding:0;counter-reset:s}.howto li{counter-increment:s;position:relative;padding:14px 16px 14px 62px;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.howto li::before{content:counter(s);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--on);font-weight:800;display:grid;place-items:center}
+.howto b,.howto span{display:block}
+.tips{list-style:none;padding:0}.tips li{padding:10px 14px;margin:8px 0;border:1px dashed var(--gold);border-radius:14px}.tips li::before{content:"✦ ";color:var(--gold)}
+.cur{background:var(--gold);color:var(--on);border-radius:18px;padding:16px 20px;margin:20px 0}.cur p{margin:4px 0 0}
+.src{font-size:14px;color:var(--muted);padding-left:18px;overflow-wrap:anywhere}.src a{color:var(--gold)}
+.covers{display:grid;gap:14px}.covers a{display:block;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--fg)}.covers img{display:block;width:100%;aspect-ratio:16/9}.covers b{display:block;padding:12px 16px}
