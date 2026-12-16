@@ -36,8 +36,8 @@ nav a{padding:6px 8px;font-size:14px;color:var(--muted)}nav a:hover{color:var(--
 .intro .lead{margin:0 auto}.intro .stores,.intro .chips{justify-content:center}
 .intro h1{margin:12px 0}
 .after{padding:28px 0 8px;text-align:center}.after .stores{justify-content:center;margin:0}
-.duo{--hw:min(46vw,50vh,540px);position:relative;perspective:2600px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.rig{position:relative;width:calc(var(--hw)*2);height:calc(var(--hw)*1.41);transform-style:preserve-3d;will-change:transform}
+.duo{--hw:min(46vw,50vh,540px);position:relative;z-index:4;pointer-events:none;perspective:2600px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rig{pointer-events:auto;position:relative;width:calc(var(--hw)*2);height:calc(var(--hw)*1.41);transform-style:preserve-3d;will-change:transform}
 .half,.face,.slab{position:absolute;top:0;width:var(--hw);height:100%;border-radius:6px 38px 38px 6px;background:#0b0b0e}
 .slab{left:0;transform:translateZ(var(--z));background:#1b1b1f;border-radius:38px 6px 6px 38px}
 .half,.face:not(.core){border:clamp(4px,.9vw,9px) solid #121215;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff22,0 0 0 2px #3c3c43}
@@ -142,7 +142,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{text-decoration:unde
      <div class="face core"></div>
      <div class="face front"><div class="scr">
       <img src="img/duo/dir.webp" alt="">
-      <div class="disc" style="left:49.72%;top:50.27%;width:92.57%;--ang:var(--aR)"><img src="img/duo/disco_dir.webp" alt=""></div>
+      <div class="disc" style="left:49.72%;top:50.27%;width:92.57%;--ang:var(--aR)"><img src="img/duo/disco_dir.webp?2" alt=""></div>
       <img src="img/duo/topo_dir.webp" alt="">
       <i class="gl"></i><i class="sd"></i></div></div>
      <div class="face back"><div class="scr"><img src="img/duo/fora.webp" alt=""><i class="gl"></i><i class="sd"></i></div></div>
@@ -248,7 +248,7 @@ function frame(){
  const sc=$("#scene"),duo=$("#duo"),rig=$("#rig"),fl=$("#flap"),pin=$(".pin"),vh=pin.clientHeight,mob=innerWidth<760;
  let p=REDUCED?.62:clamp(-(sc.getBoundingClientRect().top-61)/(sc.offsetHeight-vh-61));
  const hw=rig.offsetWidth/2;
- const rise=ease(seg(p,.07,.2)),a=ease(seg(p,.14,.5)),spin=ease(seg(p,.3,.95));
+ const rise=ease(seg(p,0,.16)),a=ease(seg(p,.14,.5)),spin=ease(seg(p,.3,.95));
  const sC=mob?1.85:1.05;
  // zoom de cada tela no celular (aberto não cabe grande): foca na esquerda e depois na direita
  const fz=mob?ease(seg(p,.55,.63))*(1-ease(seg(p,.93,1))):0,pan=ease(seg(p,.74,.83));
@@ -270,8 +270,8 @@ function frame(){
  st.setProperty("--fs",lerp(.6,1,a).toFixed(3));
  $("#glow").style.setProperty("--o",a.toFixed(3));
  duo.classList.toggle("closed",a<.02);
- const it=it0,ti=1-seg(p,.005,.065);
- it.style.opacity=ti.toFixed(3);it.style.transform=`translateY(${(-seg(p,0,.07)*60).toFixed(1)}px)`;it.style.pointerEvents=ti<.2?"none":"";
+ const it=it0,ti=1-seg(p,.05,.17);
+ it.style.opacity=ti.toFixed(3);it.style.transform=`translateY(${(-seg(p,0,.2)*90).toFixed(1)}px)`;it.style.pointerEvents=ti<.2?"none":"";
 }
 function req(){if(!tick)tick=requestAnimationFrame(frame)}
 addEventListener("scroll",req,{passive:true});addEventListener("resize",req);
