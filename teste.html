@@ -1,110 +1,105 @@
 <!DOCTYPE html>
 <html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Como é o seu foco? · Hiperfoco</title><meta name="description" content="Como é o seu foco? · Hiperfoco"><link rel="icon" href="img/icon.png"><link rel="stylesheet" href="pg.css"></head>
+<title>O seu foco tem sinais de TDAH? · Hiperfoco</title><meta name="description" content="Triagem informativa de sinais de TDAH em adultos. Não é diagnóstico."><link rel="icon" href="img/icon.png"><link rel="stylesheet" href="pg.css?2"></head>
 <body><header></header><main id="m"></main>
 <script src="pg.js"></script>
 <script>
-// 4 eixos x 4 frases. "-" no início = frase invertida. Texto próprio, inspirado em construtos de escalas de domínio público (IPIP).
+// Triagem informativa de sinais de TDAH em adultos. Frases próprias, organizadas pelos dois grupos de sinais usados na clínica (desatenção e hiperatividade/impulsividade). Não é diagnóstico.
+// Cada item: [frase, exemplo]. Os 9 primeiros são desatenção, os 9 seguintes hiperatividade/impulsividade.
+const AREA=[0,0,3,1,1,2,4,0,2, 5,5,5,5,5,5,3,3,3]; // área de cada item
 const T={
-pt:{title:"Como é o seu foco?",intro:"16 frases, uns 3 minutos. Você descobre o seu perfil, vê a sua roda do foco e o que fazer a partir de hoje.",go:"Começar",priv:"Sem cadastro. As respostas não saem do seu aparelho.",
-note:"Teste de autoconhecimento, inspirado em escalas de domínio público (IPIP). Não é validado clinicamente e não diagnostica TDAH nem outra condição. Se o foco atrapalha sua vida, procure um profissional de saúde.",
-of:"de",back:"Voltar",opts:["Nada a ver comigo","Pouco","Mais ou menos","Bastante","É a minha cara"],
-axes:["Largada","Distração","Tempo","Organização"],
-q:[["Adio o começo de uma tarefa mesmo sabendo que ela é importante.","Preciso da pressão do prazo para me mexer.","Fico um bom tempo me preparando antes de começar de fato.","-Quando decido fazer algo, começo logo."],
-["Pego o celular no meio de uma tarefa sem perceber.","Um barulho ou uma ideia nova me tira do que eu estava fazendo.","Releio o mesmo trecho porque a cabeça foi para outro lugar.","-Consigo ficar numa coisa só até terminar."],
-["Acho que uma tarefa vai levar menos tempo do que leva.","Olho o relógio e me assusto com a hora que já é.","Chego atrasado ou saio correndo na última hora.","-Sei dizer quanto tempo passou sem olhar o relógio."],
-["Começo coisas novas antes de terminar as antigas.","Esqueço compromissos se ninguém me lembrar.","Não sei por onde começar quando há muita coisa.","-Sei qual é o meu próximo passo nos projetos."]],
-res:"Seu perfil",second:"Também pesa para você",todo:"3 coisas para hoje",app:"Onde o Hiperfoco ajuda",again:"Refazer",share:"Compartilhar meu perfil",strong:"quanto maior a fatia, mais esse ponto pesa",mine:"Meu perfil de foco",
-prof:{
-largada:["Motor frio","Depois que engata, você vai. O difícil é a primeira volta da chave.",["Escreva só o primeiro passo, pequeno a ponto de parecer bobo.","Combine 5 minutos. Depois pode parar.","Deixe o material aberto na noite anterior."],"O botão Hiperfocar começa uma sessão curta num toque, e o treinador ajuda a quebrar a tarefa."],
-foco:["Radar ligado","Sua atenção capta tudo. Isso é curiosidade, mas cobra caro no meio da tarefa.",["Celular em outro cômodo durante um bloco.","Anote a ideia que surgiu num papel e volte.","Trabalhe em blocos de 15 a 25 minutos."],"O Modo Hiperfoco mostra a sessão na tela bloqueada e na Ilha Dinâmica, para você lembrar no que estava."],
-tempo:["Relógio elástico","Para você o tempo estica e encolhe. O que não se vê, não existe.",["Deixe um relógio visível onde trabalha.","Chute a duração e depois compare com o real.","Some 50% de folga aos seus prazos."],"A roda de 24 horas transforma o dia num desenho: você vê o que falta até o próximo compromisso, também no widget."],
-org:["Mil abas","Você tem ideias de sobra e muita coisa aberta ao mesmo tempo.",["Despeje tudo numa lista, sem ordenar.","Escolha no máximo 3 itens para hoje.","Dê a cada projeto um único próximo passo."],"A roda de projetos mostra cada projeto como uma fatia e cada tarefa como um passo, com checklist e prazos."],
-farol:["Farol","Seu foco anda firme. O ganho agora é proteger o que já funciona.",["Reserve seu melhor horário para o mais difícil.","Revise a semana uma vez, em 10 minutos.","Marque descanso como compromisso."],"A semana em grade ajuda a proteger os seus horários bons."],
-tempestade:["Tempestade criativa","Os quatro pontos estão pesando agora. Não tente mudar tudo de uma vez.",["Escolha uma única coisa para hoje.","Faça 5 minutos dela, agora.","Cuide do sono esta semana: ele pesa em tudo."],"Comece só pelo botão Hiperfocar. Depois ponha um compromisso na roda."]}},
-en:{title:"What is your focus like?",intro:"16 statements, about 3 minutes. Find your profile, see your focus wheel and what to do starting today.",go:"Start",priv:"No sign-up. Your answers never leave your device.",
-note:"A self-knowledge quiz inspired by public-domain scales (IPIP). It is not clinically validated and does not diagnose ADHD or any other condition. If focus problems affect your life, see a health professional.",
-of:"of",back:"Back",opts:["Not me at all","A little","Somewhat","A lot","That is so me"],
-axes:["Starting","Distraction","Time","Organization"],
-q:[["I put off starting a task even when I know it matters.","I need deadline pressure to get moving.","I spend a long time getting ready before actually starting.","-Once I decide to do something, I start right away."],
-["I pick up my phone mid-task without noticing.","A noise or a new idea pulls me away from what I was doing.","I reread the same passage because my mind went elsewhere.","-I can stay with one thing until it is done."],
-["I expect a task to take less time than it does.","I look at the clock and am shocked by how late it is.","I run late or rush out at the last minute.","-I can tell how much time has passed without looking."],
-["I start new things before finishing old ones.","I forget appointments unless someone reminds me.","I don't know where to begin when there is a lot.","-I know the next step of each of my projects."]],
-res:"Your profile",second:"This also weighs on you",todo:"3 things for today",app:"Where Hiperfoco helps",again:"Retake",share:"Share my profile",strong:"the bigger the slice, the more it weighs",mine:"My focus profile",
-prof:{
-largada:["Cold engine","Once you get going, you go. The hard part is turning the key.",["Write only the first step, so small it feels silly.","Agree to 5 minutes. Then you may stop.","Leave your material open the night before."],"The Hyperfocus button starts a short session in one tap, and the coach helps break the task down."],
-foco:["Radar on","Your attention catches everything. That is curiosity, but it is costly mid-task.",["Put the phone in another room for one block.","Jot the new idea on paper and come back.","Work in 15 to 25 minute blocks."],"Hyperfocus Mode shows the session on the Lock Screen and Dynamic Island, so you remember what you were on."],
-tempo:["Elastic clock","For you, time stretches and shrinks. Out of sight is out of mind.",["Keep a clock visible where you work.","Guess the duration, then compare.","Add 50% slack to your deadlines."],"The 24-hour dial turns your day into a picture: you see how long until the next event, on the widget too."],
-org:["A thousand tabs","You have plenty of ideas and many things open at once.",["Dump everything into a list, unsorted.","Pick at most 3 items for today.","Give each project one single next step."],"The projects wheel shows each project as a slice and each task as a step, with checklist and deadlines."],
-farol:["Lighthouse","Your focus is steady. Now protect what already works.",["Keep your best hour for the hardest thing.","Review your week once, in 10 minutes.","Book rest like an appointment."],"The week grid helps protect your good hours."],
-tempestade:["Creative storm","All four points weigh on you right now. Don't change everything at once.",["Pick one single thing for today.","Do 5 minutes of it, now.","Look after your sleep this week: it affects everything."],"Start with the Hyperfocus button only. Then put one event on the dial."]}},
-es:{title:"¿Cómo es tu foco?",intro:"16 frases, unos 3 minutos. Descubre tu perfil, mira tu rueda del foco y qué hacer desde hoy.",go:"Empezar",priv:"Sin registro. Tus respuestas no salen de tu dispositivo.",
-note:"Test de autoconocimiento inspirado en escalas de dominio público (IPIP). No está validado clínicamente y no diagnostica TDAH ni otra condición. Si el foco afecta tu vida, consulta a un profesional de la salud.",
-of:"de",back:"Volver",opts:["Nada que ver conmigo","Poco","Más o menos","Bastante","Soy yo"],
-axes:["Arranque","Distracción","Tiempo","Organización"],
-q:[["Pospongo empezar una tarea aunque sé que es importante.","Necesito la presión del plazo para moverme.","Paso mucho rato preparándome antes de empezar de verdad.","-Cuando decido hacer algo, empiezo enseguida."],
-["Cojo el móvil en medio de una tarea sin darme cuenta.","Un ruido o una idea nueva me saca de lo que hacía.","Releo lo mismo porque la cabeza se fue a otro lado.","-Puedo quedarme en una sola cosa hasta terminar."],
-["Creo que una tarea llevará menos tiempo del que lleva.","Miro el reloj y me asusta la hora que es.","Llego tarde o salgo corriendo al último minuto.","-Sé cuánto tiempo ha pasado sin mirar el reloj."],
-["Empiezo cosas nuevas antes de terminar las viejas.","Olvido compromisos si nadie me los recuerda.","No sé por dónde empezar cuando hay mucho.","-Sé cuál es el próximo paso de mis proyectos."]],
-res:"Tu perfil",second:"También te pesa",todo:"3 cosas para hoy",app:"Dónde ayuda Hiperfoco",again:"Repetir",share:"Compartir mi perfil",strong:"cuanto mayor la porción, más pesa ese punto",mine:"Mi perfil de foco",
-prof:{
-largada:["Motor frío","Cuando arrancas, vas. Lo difícil es girar la llave.",["Escribe solo el primer paso, tan pequeño que parezca tonto.","Acuerda 5 minutos. Luego puedes parar.","Deja el material abierto la noche anterior."],"El botón Hiperfocar inicia una sesión corta con un toque, y el entrenador ayuda a dividir la tarea."],
-foco:["Radar encendido","Tu atención lo capta todo. Es curiosidad, pero sale cara en mitad de la tarea.",["Deja el móvil en otra habitación durante un bloque.","Anota la idea en un papel y vuelve.","Trabaja en bloques de 15 a 25 minutos."],"El Modo Hiperfoco muestra la sesión en la pantalla bloqueada y la Dynamic Island, para recordar en qué estabas."],
-tempo:["Reloj elástico","Para ti el tiempo se estira y se encoge. Lo que no se ve, no existe.",["Ten un reloj visible donde trabajas.","Calcula la duración y compárala con la real.","Añade un 50% de margen a tus plazos."],"La rueda de 24 horas convierte el día en un dibujo: ves cuánto falta para el próximo compromiso, también en el widget."],
-org:["Mil pestañas","Te sobran ideas y tienes muchas cosas abiertas a la vez.",["Vuelca todo en una lista, sin ordenar.","Elige como máximo 3 cosas para hoy.","Da a cada proyecto un único próximo paso."],"La rueda de proyectos muestra cada proyecto como una porción y cada tarea como un paso, con pendientes y plazos."],
-farol:["Faro","Tu foco va firme. Ahora protege lo que ya funciona.",["Guarda tu mejor hora para lo más difícil.","Revisa la semana una vez, en 10 minutos.","Agenda el descanso como un compromiso."],"La semana en cuadrícula ayuda a proteger tus buenas horas."],
-tempestade:["Tormenta creativa","Los cuatro puntos te pesan ahora. No cambies todo de golpe.",["Elige una sola cosa para hoy.","Haz 5 minutos de ella, ahora.","Cuida el sueño esta semana: influye en todo."],"Empieza solo por el botón Hiperfocar. Luego pon un compromiso en la rueda."]}}};
-const KEYS=["largada","foco","tempo","org"],COL=["#f0b84c","#5b9cf0","#a58be0","#6fbf8a"];
-let i=-1,ans=[];
-const order=[...Array(16).keys()].map(n=>[n%4,n/4|0]); // alterna os eixos
-function result(){
- const s=[0,0,0,0];order.forEach(([a,k],n)=>{const neg=T.pt.q[a][k][0]==="-";s[a]+=neg?4-ans[n]:ans[n]});
- const v=s.map(x=>Math.round(x/16*100)),rank=[0,1,2,3].sort((a,b)=>v[b]-v[a]),mean=v.reduce((a,b)=>a+b)/4;
- const key=v[rank[0]]<=35?"farol":mean>=65?"tempestade":KEYS[rank[0]];
- return {v,rank,key};
+pt:{title:"O seu foco tem sinais de TDAH?",intro:"18 situações do dia a dia e 5 perguntas de contexto. Em 4 minutos você vê o quanto as suas respostas se parecem com o padrão do TDAH em adultos, e o que levar a um profissional.",
+is:"É uma triagem informativa para maiores de 18 anos.",isnt:"Não é diagnóstico. Só um profissional de saúde pode diagnosticar.",go:"Começar",priv:"Sem cadastro. As respostas não saem do seu aparelho.",
+stem:"Nos últimos 6 meses, com que frequência isso acontece?",back:"Voltar",of:"de",part:["Atenção","Ritmo e impulso","Contexto"],
+opts:["Nunca","Raramente","Às vezes","Frequentemente","Quase sempre"],
+items:[["Erro detalhes por desatenção.","Mandar o e-mail sem o anexo, pular uma linha do formulário."],["Perco a atenção no meio de algo demorado.","Ler a mesma página três vezes, sumir numa reunião."],["Falam comigo e minha cabeça está em outro lugar.","Alguém termina de falar e eu não peguei."],["Começo e não termino.","Metade da louça lavada, o relatório parado em 80%."],["Tenho dificuldade de organizar tarefas e prazos.","Não saber o que vem primeiro, subestimar o tempo."],["Adio o que exige esforço mental contínuo.","Imposto, relatório, estudar para uma prova."],["Perco coisas de que preciso todo dia.","Chave, carteira, óculos, o celular que está na mão."],["Qualquer estímulo me tira do que faço.","Uma notificação, um barulho, uma ideia nova."],["Esqueço compromissos e tarefas do dia.","Retornar uma ligação, pagar uma conta."],
+["Mexo mãos ou pés, me remexo na cadeira.","Balançar a perna, clicar a caneta."],["Levanto quando se espera que eu fique sentado.","No trabalho, na aula, no cinema."],["Sinto uma inquietação por dentro.","Como se tivesse um motor ligado mesmo parado."],["Tenho dificuldade de relaxar em silêncio.","Preciso de tela ou som até para descansar."],["Estou sempre a mil, como se algo me empurrasse.","Os outros dizem que é difícil acompanhar."],["Falo mais do que a situação pede.","Perceber só depois que dominei a conversa."],["Respondo antes de a pergunta terminar.","Completar a frase dos outros."],["Tenho dificuldade de esperar a minha vez.","Fila, trânsito, a vez de falar."],["Interrompo ou me meto no que os outros fazem.","Entrar na conversa, assumir a tarefa de alguém."]],
+ctx:[["Alguns desses sinais já existiam antes dos 12 anos?",["Sim, claramente","Alguns","Não","Não lembro"]],["Em quantas áreas eles aparecem? Trabalho ou estudo, casa, amigos e família.",["Nenhuma","Só uma","Duas ou mais"]],["Quanto isso atrapalha a sua vida?",["Nada","Um pouco","Bastante","Muito"]],["Você tem dormido mal nas últimas semanas?",["Não","Sim"]],["Você anda muito ansioso, triste ou sobrecarregado?",["Não","Sim"]]],
+lv:[["Poucos sinais","Suas respostas se parecem pouco com o padrão do TDAH. Distrair-se às vezes é humano."],["Alguns sinais","Há pontos em comum com o TDAH, mas não o suficiente para desenhar o padrão."],["Vários sinais","Você marcou sinais em quantidade parecida com a do TDAH, mas falta parte do quadro. Vale conversar com um profissional."],["Muitos sinais: vale avaliar","Suas respostas se parecem bastante com o padrão do TDAH em adultos. Isso não confirma nada, mas justifica uma avaliação."]],
+gauge:["pouco parecido","muito parecido"],res:"Proximidade com o padrão do TDAH",dom:["Desatenção","Hiperatividade e impulsividade"],freq:"sinais frequentes",line:"A linha marca 5 de 9, o mínimo usado em adultos.",
+tend:["Suas respostas puxam mais para a desatenção.","Suas respostas puxam mais para hiperatividade e impulsividade.","Os dois grupos aparecem juntos."],
+crit:"O que um profissional olha",cr:["5 ou mais sinais frequentes em um dos grupos","Sinais presentes desde a infância","Aparecem em 2 ou mais áreas da vida","Atrapalham de verdade"],
+conf:"Atenção: sono ruim, ansiedade, tristeza e sobrecarga imitam o TDAH e podem inflar este resultado. Conte isso na consulta.",
+map:"Seu mapa do foco",areas:["Atenção","Organização","Memória","Conclusão","Adiamento","Inquietação"],top:"Onde começar",
+tip:[["Um bloco de 15 minutos, celular em outro cômodo.","Modo Hiperfoco: a sessão fica na tela bloqueada e na Ilha Dinâmica."],["Escolha no máximo 3 coisas para hoje, com hora.","A roda de 24 horas mostra o dia inteiro e o que falta para cada coisa."],["Tudo que precisa lembrar sai da cabeça na hora, para um só lugar.","Checklist, lembretes e widgets deixam a próxima coisa à vista."],["Defina o que é \"pronto\" antes de começar.","A roda de projetos divide cada projeto em passos e mostra o que falta."],["Combine só 5 minutos. Depois pode parar.","O botão Hiperfocar começa uma sessão curta num toque."],["Pausas curtas e de pé entre os blocos, antes de estourar.","Sessões curtas com fim marcado dão espaço para se mexer."]],
+take:"Leve para a consulta",takeP:"Copie o resumo e mostre a um psiquiatra ou psicólogo. Ajuda a não esquecer nada.",copy:"Copiar meu resumo",copied:"Copiado",print:"Salvar em PDF",ex:"Exemplos",again:"Refazer",yes:"sim",no:"não",
+src:"Critérios de referência (CDC, em inglês)",note:"Este teste não é validado clinicamente e não diagnostica nem descarta TDAH. Se o sofrimento for intenso, procure ajuda agora; no Brasil, o CVV atende no 188."},
+en:{title:"Does your focus show ADHD signs?",intro:"18 everyday situations and 5 context questions. In 4 minutes you see how much your answers resemble the adult ADHD pattern, and what to take to a professional.",
+is:"An informative screening for people 18 and over.",isnt:"Not a diagnosis. Only a health professional can diagnose.",go:"Start",priv:"No sign-up. Your answers never leave your device.",
+stem:"In the last 6 months, how often does this happen?",back:"Back",of:"of",part:["Attention","Pace and impulse","Context"],
+opts:["Never","Rarely","Sometimes","Often","Very often"],
+items:[["I miss details through inattention.","Sending the email without the attachment, skipping a form line."],["I lose focus halfway through something long.","Reading the same page three times, drifting off in a meeting."],["People talk to me and my mind is elsewhere.","Someone finishes speaking and I missed it."],["I start and don't finish.","Half the dishes done, the report stuck at 80%."],["I struggle to organize tasks and deadlines.","Not knowing what comes first, underestimating time."],["I put off anything that needs sustained mental effort.","Taxes, a report, studying for an exam."],["I lose things I need every day.","Keys, wallet, glasses, the phone in my hand."],["Any stimulus pulls me away.","A notification, a noise, a new idea."],["I forget daily appointments and chores.","Returning a call, paying a bill."],
+["I fidget with hands or feet or squirm in my seat.","Bouncing a leg, clicking a pen."],["I get up when I'm expected to stay seated.","At work, in class, at the movies."],["I feel restless inside.","Like a motor running even while still."],["I find it hard to relax quietly.","I need a screen or sound even to rest."],["I'm always on the go, as if something pushes me.","Others say I'm hard to keep up with."],["I talk more than the situation calls for.","Noticing only later that I took over."],["I answer before the question ends.","Finishing other people's sentences."],["I find it hard to wait my turn.","Lines, traffic, my turn to speak."],["I interrupt or butt into what others do.","Jumping into talk, taking over someone's task."]],
+ctx:[["Were some of these signs there before age 12?",["Yes, clearly","Some","No","I don't remember"]],["In how many areas do they show up? Work or study, home, friends and family.",["None","Only one","Two or more"]],["How much does this disrupt your life?",["Not at all","A little","A lot","Severely"]],["Have you been sleeping badly in recent weeks?",["No","Yes"]],["Have you been very anxious, low or overwhelmed?",["No","Yes"]]],
+lv:[["Few signs","Your answers resemble the ADHD pattern very little. Getting distracted sometimes is human."],["Some signs","There are points in common with ADHD, but not enough to draw the pattern."],["Several signs","You marked about as many signs as seen in ADHD, but part of the picture is missing. Worth talking to a professional."],["Many signs: worth assessing","Your answers closely resemble the adult ADHD pattern. This confirms nothing, but it justifies an assessment."]],
+gauge:["not very similar","very similar"],res:"Closeness to the ADHD pattern",dom:["Inattention","Hyperactivity and impulsivity"],freq:"frequent signs",line:"The line marks 5 of 9, the minimum used for adults.",
+tend:["Your answers lean toward inattention.","Your answers lean toward hyperactivity and impulsivity.","Both groups show up together."],
+crit:"What a professional looks at",cr:["5 or more frequent signs in one group","Signs present since childhood","Show up in 2 or more areas of life","Cause real disruption"],
+conf:"Note: poor sleep, anxiety, low mood and overload mimic ADHD and can inflate this result. Mention them at your appointment.",
+map:"Your focus map",areas:["Attention","Organization","Memory","Finishing","Delaying","Restlessness"],top:"Where to start",
+tip:[["One 15-minute block, phone in another room.","Hyperfocus Mode: the session stays on the Lock Screen and Dynamic Island."],["Pick at most 3 things for today, each with a time.","The 24-hour dial shows your whole day and how long until each thing."],["Whatever you must remember leaves your head at once, into one place.","Checklist, reminders and widgets keep the next thing in sight."],["Define what \"done\" means before starting.","The projects wheel splits each project into steps and shows what's left."],["Agree to just 5 minutes. Then you may stop.","The Hyperfocus button starts a short session in one tap."],["Short standing breaks between blocks, before you burst.","Short sessions with a clear end leave room to move."]],
+take:"Take it to your appointment",takeP:"Copy the summary and show it to a psychiatrist or psychologist. It helps you not forget anything.",copy:"Copy my summary",copied:"Copied",print:"Save as PDF",ex:"Examples",again:"Retake",yes:"yes",no:"no",
+src:"Reference criteria (CDC)",note:"This quiz is not clinically validated and neither diagnoses nor rules out ADHD. If you are in intense distress, seek help now."},
+es:{title:"¿Tu foco muestra señales de TDAH?",intro:"18 situaciones del día a día y 5 preguntas de contexto. En 4 minutos ves cuánto se parecen tus respuestas al patrón del TDAH en adultos, y qué llevar a un profesional.",
+is:"Es un cribado informativo para mayores de 18 años.",isnt:"No es un diagnóstico. Solo un profesional de salud puede diagnosticar.",go:"Empezar",priv:"Sin registro. Tus respuestas no salen de tu dispositivo.",
+stem:"En los últimos 6 meses, ¿con qué frecuencia pasa esto?",back:"Volver",of:"de",part:["Atención","Ritmo e impulso","Contexto"],
+opts:["Nunca","Rara vez","A veces","A menudo","Casi siempre"],
+items:[["Fallo en detalles por descuido.","Enviar el correo sin el adjunto, saltarme una línea."],["Pierdo la atención a mitad de algo largo.","Leer la misma página tres veces, irme en una reunión."],["Me hablan y mi cabeza está en otro lado.","Alguien termina y no me enteré."],["Empiezo y no termino.","La mitad de los platos, el informe parado al 80%."],["Me cuesta organizar tareas y plazos.","No saber qué va primero, calcular mal el tiempo."],["Pospongo lo que exige esfuerzo mental sostenido.","Impuestos, un informe, estudiar."],["Pierdo cosas que necesito cada día.","Llaves, cartera, gafas, el móvil en la mano."],["Cualquier estímulo me saca de lo que hago.","Una notificación, un ruido, una idea nueva."],["Olvido citas y tareas del día.","Devolver una llamada, pagar una cuenta."],
+["Muevo manos o pies, me revuelvo en la silla.","Mover la pierna, hacer clic con el boli."],["Me levanto cuando se espera que siga sentado.","En el trabajo, en clase, en el cine."],["Siento inquietud por dentro.","Como un motor encendido aun estando quieto."],["Me cuesta relajarme en silencio.","Necesito pantalla o sonido hasta para descansar."],["Siempre voy a mil, como si algo me empujara.","Dicen que cuesta seguirme."],["Hablo más de lo que pide la situación.","Notar después que acaparé la charla."],["Respondo antes de que termine la pregunta.","Completar las frases de otros."],["Me cuesta esperar mi turno.","Filas, tráfico, el turno de hablar."],["Interrumpo o me meto en lo de otros.","Entrar en la charla, asumir la tarea de alguien."]],
+ctx:[["¿Algunas de estas señales existían antes de los 12 años?",["Sí, claramente","Algunas","No","No recuerdo"]],["¿En cuántas áreas aparecen? Trabajo o estudio, casa, amigos y familia.",["Ninguna","Solo una","Dos o más"]],["¿Cuánto te perjudica?",["Nada","Un poco","Bastante","Mucho"]],["¿Has dormido mal en las últimas semanas?",["No","Sí"]],["¿Estás muy ansioso, triste o sobrecargado?",["No","Sí"]]],
+lv:[["Pocas señales","Tus respuestas se parecen poco al patrón del TDAH. Distraerse a veces es humano."],["Algunas señales","Hay puntos en común con el TDAH, pero no bastan para dibujar el patrón."],["Varias señales","Marcaste una cantidad de señales parecida a la del TDAH, pero falta parte del cuadro. Conviene hablar con un profesional."],["Muchas señales: conviene evaluar","Tus respuestas se parecen bastante al patrón del TDAH en adultos. No confirma nada, pero justifica una evaluación."]],
+gauge:["poco parecido","muy parecido"],res:"Cercanía al patrón del TDAH",dom:["Inatención","Hiperactividad e impulsividad"],freq:"señales frecuentes",line:"La línea marca 5 de 9, el mínimo usado en adultos.",
+tend:["Tus respuestas tiran más a la inatención.","Tus respuestas tiran más a la hiperactividad e impulsividad.","Los dos grupos aparecen juntos."],
+crit:"Lo que mira un profesional",cr:["5 o más señales frecuentes en un grupo","Señales presentes desde la infancia","Aparecen en 2 o más áreas de la vida","Perjudican de verdad"],
+conf:"Ojo: dormir mal, la ansiedad, la tristeza y la sobrecarga imitan el TDAH y pueden inflar este resultado. Cuéntalo en la consulta.",
+map:"Tu mapa del foco",areas:["Atención","Organización","Memoria","Terminar","Aplazar","Inquietud"],top:"Por dónde empezar",
+tip:[["Un bloque de 15 minutos, el móvil en otra habitación.","Modo Hiperfoco: la sesión queda en la pantalla bloqueada y la Dynamic Island."],["Elige como máximo 3 cosas para hoy, con hora.","La rueda de 24 horas muestra el día entero y cuánto falta."],["Lo que debas recordar sale de la cabeza al momento, a un solo lugar.","Pendientes, avisos y widgets dejan lo siguiente a la vista."],["Define qué es \"terminado\" antes de empezar.","La rueda de proyectos divide cada proyecto en pasos."],["Acuerda solo 5 minutos. Luego puedes parar.","El botón Hiperfocar inicia una sesión corta con un toque."],["Pausas cortas y de pie entre bloques.","Las sesiones cortas con final marcado dejan espacio para moverse."]],
+take:"Llévalo a la consulta",takeP:"Copia el resumen y muéstralo a un psiquiatra o psicólogo. Ayuda a no olvidar nada.",copy:"Copiar mi resumen",copied:"Copiado",print:"Guardar en PDF",ex:"Ejemplos",again:"Repetir",yes:"sí",no:"no",
+src:"Criterios de referencia (CDC, en inglés)",note:"Este test no está validado clínicamente y no diagnostica ni descarta el TDAH. Si el malestar es intenso, busca ayuda ahora."}};
+
+const N=23;let i=-1,ans=[];
+function calc(){
+ const it=ans.slice(0,18),[child,sets,imp,sleep,mood]=ans.slice(18);
+ const inA=it.slice(0,9).filter(x=>x>=3).length,inH=it.slice(9).filter(x=>x>=3).length,max=Math.max(inA,inH),tot=it.reduce((a,b)=>a+b,0)/72;
+ const cr=[max>=5,child<=1,sets===2,imp>=2];
+ const lv=max>=5?(cr.every(Boolean)?3:2):(max>=3||tot>=.45?1:0);
+ const sum=[0,0,0,0,0,0],n=[0,0,0,0,0,0];it.forEach((v,k)=>{sum[AREA[k]]+=v;n[AREA[k]]++});
+ const area=sum.map((s,k)=>Math.round(s/(n[k]*4)*100));
+ return {inA,inH,cr,lv,pos:(lv+.2+Math.min(.6,tot*.6))/4,area,conf:sleep===1||mood===1,child,sets,imp,sleep,mood};
 }
-const pt=(r,a)=>[(r*Math.cos(a)).toFixed(1),(r*Math.sin(a)).toFixed(1)];
-function wheel(v){
- const t=T[L];let s='';
- v.forEach((x,a)=>{const r=30+x*.9,a0=-Math.PI/2+a*Math.PI/2+.03,a1=a0+Math.PI/2-.06;
-  s+=`<path d="M0 0L${pt(120,a0)}A120 120 0 0 1 ${pt(120,a1)}Z" fill="${COL[a]}" opacity=".13"/><path class="p" style="animation-delay:${a*.15}s" d="M0 0L${pt(r,a0)}A${r} ${r} 0 0 1 ${pt(r,a1)}Z" fill="${COL[a]}"/>`;
-  const up=a===0||a===3,right=a<2;
-  s+=`<text x="${right?78:-78}" y="${up?-112:122}" text-anchor="${right?"start":"end"}">${t.axes[a]} ${x}%</text>`});
- return `<svg id="wheel" viewBox="-190 -135 380 270" role="img" aria-label="${v.map((x,a)=>t.axes[a]+" "+x+"%").join(", ")}">${s}<circle r="17" fill="var(--bg)" stroke="var(--fg)" stroke-width="5"/></svg>`;
+const P=(r,a)=>`${(r*Math.cos(a)).toFixed(1)} ${(r*Math.sin(a)).toFixed(1)}`;
+function gauge(r){
+ const col=["#6fbf8a","#d9c65a","#f0a04c","#e4694f"];
+ const arc=col.map((c,k)=>`<path d="M${P(120,Math.PI*(1+k/4)+.012)}A120 120 0 0 1 ${P(120,Math.PI*(1+(k+1)/4)-.012)}" fill="none" stroke="${c}" stroke-width="22" opacity="${k===r.lv?1:.28}"/>`).join("");
+ return `<svg class="gauge" viewBox="-145 -140 290 170" role="img" aria-label="${T[L].lv[r.lv][0]}">${arc}<g class="needle" style="--a:${(r.pos*180-90).toFixed(1)}deg"><path d="M-5 0L0 -100L5 0Z" fill="var(--fg)"/></g><circle r="11" fill="var(--bg)" stroke="var(--fg)" stroke-width="6"/><text x="-133" y="24">${T[L].gauge[0]}</text><text x="133" y="24" text-anchor="end">${T[L].gauge[1]}</text></svg>`;
 }
-function card(r){
- const t=T[L],c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d");
- g.fillStyle="#0e0d12";g.fillRect(0,0,1080,1350);g.textAlign="center";
- const txt=(s,y,f,col)=>{g.font=f+" -apple-system,sans-serif";g.fillStyle=col;g.fillText(s,540,y,1000)};
- txt(t.mine,130,"600 40px","#a9a296");txt(t.prof[r.key][0],240,"800 92px","#f0b84c");
- r.v.forEach((x,a)=>{const a0=-Math.PI/2+a*Math.PI/2+.02,a1=a0+Math.PI/2-.04;
-  [[380,.15],[100+x*2.8,1]].forEach(([R,o])=>{g.globalAlpha=o;g.fillStyle=COL[a];g.beginPath();g.moveTo(540,700);g.arc(540,700,R,a0,a1);g.fill()});g.globalAlpha=1;
-  txt("",0,"1px","#000");g.font="600 36px -apple-system,sans-serif";g.fillStyle=COL[a];g.fillText(t.axes[a]+" "+x+"%",270+(a%2)*540,1155+(a/2|0)*55)});
- g.fillStyle="#0e0d12";g.beginPath();g.arc(540,700,52,0,7);g.fill();
- txt(t.title,1280,"700 40px","#f6f2e9");txt("cristianccss.github.io/hiperfoco",1325,"400 30px","#a9a296");
- return c;
+function radar(v){
+ const t=T[L],a=k=>-Math.PI/2+k*Math.PI/3,poly=f=>v.map((x,k)=>P(f(x),a(k))).join(" ");
+ return `<svg class="radar" viewBox="-170 -130 340 260" role="img" aria-label="${v.map((x,k)=>t.areas[k]+" "+x+"%").join(", ")}">${[33,66,100].map(g=>`<polygon points="${poly(()=>g*.9)}" fill="none" stroke="var(--line)"/>`).join("")}<polygon class="shape" points="${poly(x=>Math.max(6,x*.9))}" fill="#f0b84c55" stroke="#f0b84c" stroke-width="3"/>${v.map((x,k)=>{const c=Math.cos(a(k)),y=Math.sin(a(k))*108;return `<text x="${(c*104).toFixed(0)}" y="${y.toFixed(0)}" text-anchor="${c>.3?"start":c<-.3?"end":"middle"}">${t.areas[k]}<tspan x="${(c*104).toFixed(0)}" dy="14" class="pc">${x}%</tspan></text>`}).join("")}</svg>`;
 }
-function share(r){
- card(r).toBlob(async b=>{const f=new File([b],"hiperfoco.png",{type:"image/png"});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}
-  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="hiperfoco.png";a.click()});
-}
+const dots=(n,c)=>Array.from({length:9},(_,k)=>`<i class="${k<n?"on":""}${k===4?" cut":""}" style="--c:${c};--d:${k*.06}s"></i>`).join("");
+function summary(r){const t=T[L];return [t.title,`${t.res}: ${t.lv[r.lv][0]}`,`${t.dom[0]}: ${r.inA}/9 · ${t.dom[1]}: ${r.inH}/9`,...t.cr.map((c,k)=>`${c}: ${r.cr[k]?t.yes:t.no}`),`${t.ctx[3][0]} ${r.sleep?t.yes:t.no}`,`${t.ctx[4][0]} ${r.mood?t.yes:t.no}`,"",...t.items.map((x,k)=>ans[k]>=3?`- ${x[0]} (${t.opts[ans[k]]})`:null).filter(Boolean),"",t.isnt].join("\n")}
 function render(){
  const t=T[L],m=$("#m");document.title=t.title+" · Hiperfoco";
- if(i<0){m.innerHTML=`<h1>${t.title}</h1><p class="muted">${t.intro}</p><div class="row"><button class="btn" id="go">${t.go}</button></div><p class="small muted">${t.priv}</p><p class="small muted">${t.note}</p>`;
+ if(i<0){m.innerHTML=`<h1 class="in">${t.title}</h1><p class="muted">${t.intro}</p><div class="card"><p>✓ ${t.is}</p><p style="margin:0">✕ ${t.isnt}</p></div><div class="row"><button class="btn" id="go">${t.go}</button></div><p class="small muted">${t.priv}</p>`;
   $("#go").onclick=()=>{i=0;ans=[];render()};return}
- if(i<16){const [a,k]=order[i];
-  m.innerHTML=`<div class="bar"><i style="width:${i/16*100}%"></i></div><p class="small muted">${i+1} ${t.of} 16</p><p class="q in">${t.q[a][k].replace(/^-/,"")}</p><div class="opts">${t.opts.map((o,n)=>`<button data-n="${n}">${o}</button>`).join("")}</div><div class="row"><button class="ctl" id="back">‹ ${t.back}</button></div>`;
+ if(i<N){const c=i-18,part=i<9?0:i<18?1:2,q=c<0?t.items[i][0]:t.ctx[c][0],opts=c<0?t.opts:t.ctx[c][1];
+  m.innerHTML=`<div class="steps">${[9,9,5].map((len,k)=>`<span style="flex:${len}"><i style="width:${Math.max(0,Math.min(1,(i-[0,9,18][k])/len))*100}%"></i></span>`).join("")}</div>
+  <p class="small muted">${t.part[part]} · ${i+1} ${t.of} ${N}</p><div class="in">${c<0?`<p class="small muted" style="margin:0">${t.stem}</p>`:""}<p class="q">${q}</p>${c<0?`<p class="exm">${t.items[i][1]}</p>`:""}</div>
+  <div class="opts">${opts.map((o,n)=>`<button data-n="${n}"${ans[i]===n?' class="sel"':""}>${c<0?`<b style="--f:${n/4}"></b>`:""}${o}</button>`).join("")}</div><div class="row"><button class="ctl" id="back">‹ ${t.back}</button></div>`;
   m.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.n;i++;render();scrollTo(0,0)});
   $("#back").onclick=()=>{i--;render()};return}
- const r=result(),p=t.prof[r.key],sec=r.rank[r.key===KEYS[r.rank[0]]?1:0];
- m.innerHTML=`<p class="muted">${t.res}</p><h1 class="in">${p[0]}</h1><p>${p[1]}</p>${wheel(r.v)}<p class="small muted" style="text-align:center">${t.strong}</p>
- <div class="row" style="justify-content:center"><button class="btn" id="share">${t.share}</button></div>
- <div class="card"><h2>${t.todo}</h2><ol>${p[2].map(x=>`<li>${x}</li>`).join("")}</ol></div>
- ${r.key!=="farol"&&r.v[sec]>50?`<p><b>${t.second}:</b> ${t.axes[sec]} (${r.v[sec]}%). ${t.prof[KEYS[sec]][2][0]}</p>`:""}
- <div class="card"><h2>${t.app}</h2><p>${p[3]}</p>${stores()}</div>
- <p class="small muted">${t.note}</p><div class="row"><button class="btn alt" id="again">${t.again}</button></div>`;
- $("#share").onclick=()=>share(r);$("#again").onclick=()=>{i=-1;render()};
+ const r=calc(),top=r.area.map((v,k)=>[v,k]).sort((a,b)=>b[0]-a[0]).slice(0,2);
+ const tend=Math.max(r.inA,r.inH)<3?"":`<p><b>${t.tend[Math.abs(r.inA-r.inH)<=1?2:r.inA>r.inH?0:1]}</b></p>`;
+ m.innerHTML=`<section class="hero"><p class="muted small">${t.res}</p>${gauge(r)}<h1>${t.lv[r.lv][0]}</h1><p>${t.lv[r.lv][1]}</p></section>
+ <div class="card">${[[r.inA,"#5b9cf0"],[r.inH,"#f0a04c"]].map(([n,c],k)=>`<div class="dom"><p><b>${t.dom[k]}</b><span>${n}/9 ${t.freq}</span></p><div class="dots">${dots(n,c)}</div></div>`).join("")}<p class="small muted">${t.line}</p>${tend}</div>
+ <div class="card"><h2>${t.crit}</h2><ul class="crit">${t.cr.map((c,k)=>`<li class="${r.cr[k]?"y":"n"}">${c}</li>`).join("")}</ul>${r.conf?`<p class="warn">${t.conf}</p>`:""}</div>
+ <div class="card"><h2>${t.map}</h2>${radar(r.area)}</div>
+ <h2>${t.top}</h2>${top.map(([v,k])=>`<div class="card"><h2>${t.areas[k]} · ${v}%</h2><p><b>${t.tip[k][0]}</b></p><p class="muted" style="margin:0">${({pt:"No app",en:"In the app",es:"En la app"})[L]} → ${t.tip[k][1]}</p></div>`).join("")}${stores()}
+ <div class="card"><h2>${t.take}</h2><p>${t.takeP}</p><div class="row" style="margin:0"><button class="btn" id="copy">${t.copy}</button><button class="btn alt" id="print">${t.print}</button></div></div>
+ <p class="small muted">${t.note}</p><p class="small"><a href="https://www.cdc.gov/adhd/diagnosis/index.html" rel="noopener">${t.src}</a></p><div class="row"><button class="btn alt" id="again">${t.again}</button></div>`;
+ $("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(summary(r));$("#copy").textContent=t.copied}catch(e){prompt(t.copy,summary(r))}};
+ $("#print").onclick=()=>print();$("#again").onclick=()=>{i=-1;render();scrollTo(0,0)};
 }
 start(render);
 </script>
