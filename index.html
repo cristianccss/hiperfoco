@@ -74,6 +74,7 @@ h1 em{font-style:normal;color:var(--gold);display:block}
 .wh{position:absolute;left:-93.4%;top:-17.4%;width:202.4%;aspect-ratio:1000/1407}
 .wh>img,.chrome,.wh .disc img{position:absolute;inset:0;width:100%;height:100%}
 .wh .disc{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+.wh .in{clip-path:circle(41.7%)}
 .hit{position:absolute;left:0;right:0;top:11%;bottom:10%;touch-action:none;cursor:grab;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .hit:active{cursor:grabbing}
 .di{position:absolute;top:11px;left:50%;width:30%;height:26px;margin-left:-15%;border-radius:20px;background:#000;z-index:4}
@@ -154,7 +155,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{text-decoration:unde
 <section id="teste"><div class="w"><h2 data-t="testT"></h2>
  <div class="stage">
   <div class="mock"><div class="phone"><div class="sc2" id="sc2">
-   <div class="wh"><div class="disc" id="wheel" style="left:50%;top:50.27%;width:88.92%"><img src="img/duo/disco_esq.webp" alt=""></div><img src="img/duo/topo_esq.webp" alt=""></div>
+   <div class="wh"><div class="disc" style="left:50%;top:50.27%;width:88.92%"><img src="img/duo/disco_esq.webp" alt=""></div><div class="disc in" id="wheel" style="left:50%;top:50.27%;width:88.92%"><img src="img/duo/disco_esq.webp" alt=""></div><img src="img/duo/topo_esq.webp" alt=""></div>
    <img class="chrome" src="img/duo/iphone_hoje.webp" alt="">
    <div class="hit" id="hit" tabindex="0" role="slider" aria-valuemin="-30" aria-valuemax="30" aria-valuenow="0"></div>
   </div><i class="di"></i></div></div>
