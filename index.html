@@ -248,7 +248,7 @@ function frame(){
  const sc=$("#scene"),duo=$("#duo"),rig=$("#rig"),fl=$("#flap"),pin=$(".pin"),vh=pin.clientHeight,mob=innerWidth<760;
  let p=REDUCED?.62:clamp(-(sc.getBoundingClientRect().top-61)/(sc.offsetHeight-vh-61));
  const hw=rig.offsetWidth/2;
- const rise=ease(seg(p,0,.16)),a=ease(seg(p,.14,.5)),spin=ease(seg(p,.3,.95));
+ const rise=ease(seg(p,.07,.2)),a=ease(seg(p,.14,.5)),spin=ease(seg(p,.3,.95));
  const sC=mob?1.85:1.05;
  // zoom de cada tela no celular (aberto não cabe grande): foca na esquerda e depois na direita
  const fz=mob?ease(seg(p,.55,.63))*(1-ease(seg(p,.93,1))):0,pan=ease(seg(p,.74,.83));
@@ -270,8 +270,8 @@ function frame(){
  st.setProperty("--fs",lerp(.6,1,a).toFixed(3));
  $("#glow").style.setProperty("--o",a.toFixed(3));
  duo.classList.toggle("closed",a<.02);
- const it=it0,ti=1-seg(p,.05,.17);
- it.style.opacity=ti.toFixed(3);it.style.transform=`translateY(${(-seg(p,0,.2)*90).toFixed(1)}px)`;it.style.pointerEvents=ti<.2?"none":"";
+ const it=it0,ti=1-seg(p,.005,.065);
+ it.style.opacity=ti.toFixed(3);it.style.transform=`translateY(${(-seg(p,0,.07)*60).toFixed(1)}px)`;it.style.pointerEvents=ti<.2?"none":"";
 }
 function req(){if(!tick)tick=requestAnimationFrame(frame)}
 addEventListener("scroll",req,{passive:true});addEventListener("resize",req);
