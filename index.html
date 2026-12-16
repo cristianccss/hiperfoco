@@ -164,6 +164,8 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 16px}footer a{text-decoration:unde
  </div>
 </div></section>
 
+<section id="perfil"><div class="w"><h2 data-t="qzT"></h2><p class="lead" data-t="qzP"></p><p style="margin:16px 0"><a class="get" href="teste.html" data-t="qzB"></a></p><div class="grid"><a class="card" href="artigo-comecar.html"><h3 data-t="a1"></h3></a><a class="card" href="artigo-tempo.html"><h3 data-t="a2"></h3></a></div></div></section>
+
 <section id="telas"><div class="w"><h2 data-t="shotsT"></h2><div class="shots" id="shots"></div></div></section>
 <section id="como"><div class="w"><h2 data-t="howT"></h2><div class="grid" id="how"></div></div></section>
 <section id="recursos"><div class="w"><h2 data-t="featT"></h2><div class="grid" id="feat"></div></div></section>
@@ -301,6 +303,9 @@ $("#focus").onclick=()=>{
   $("#focus").textContent=t.stop};
  run=setInterval(step,250);step();
 };
+Object.assign(T.pt,{qzT:"Como é o seu foco?",qzP:"Teste de 3 minutos: descubra o seu perfil e veja a sua roda do foco.",qzB:"Fazer o teste",a1:"Como começar quando não há vontade →",a2:"Como enxergar o tempo passando →"});
+Object.assign(T.en,{qzT:"What is your focus like?",qzP:"A 3-minute quiz: find your profile and see your focus wheel.",qzB:"Take the quiz",a1:"How to start when you don't feel like it →",a2:"How to see time passing →"});
+Object.assign(T.es,{qzT:"¿Cómo es tu foco?",qzP:"Test de 3 minutos: descubre tu perfil y mira tu rueda del foco.",qzB:"Hacer el test",a1:"Cómo empezar cuando no hay ganas →",a2:"Cómo ver pasar el tiempo →"});
 render();paint();
 $("#lang").addEventListener("click",()=>{if(run)stop();paint()});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.05});
